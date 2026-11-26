@@ -330,7 +330,7 @@ section.hero{margin-top:0;padding-top:28px}
     <div>
       <form id="audit-form">
         <label class="f" for="handle" data-i18n="aud_label"></label>
-        <input type="text" id="handle" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" required>
+        <input type="text" id="handle" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80">
         <label class="f" for="reply" data-i18n="aud_reply_label"></label>
         <input type="text" id="reply" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
         <input type="text" id="website" class="ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -460,7 +460,7 @@ ru: {
   aud_h:"Бесплатный экспресс-аудит вашего профиля",
   aud_get:"Что вы получите:",
   aud_items:["разбор шапки, закрепов и оформления: что мешает человеку написать вам","3 конкретных правки, которые можно внести сегодня","какие ролики стоит повторить, а какие нет","честный ответ, нужна ли вам моя помощь"],
-  aud_label:"Ник в Instagram / TikTok", aud_ph:"@ваш_ник", aud_btn:"Получить аудит",
+  aud_label:"Ник в Instagram / TikTok (необязательно)", aud_nick_none:"не указан", aud_ph:"@ваш_ник", aud_btn:"Получить аудит",
   aud_reply_label:"Ваш Telegram или WhatsApp для ответа", aud_reply_ph:"@ник или номер",
   aud_under:"Разбор пришлю в тот Telegram или WhatsApp, который вы укажете. Спама не будет.",
   aud_sending:"Отправляю…",
@@ -542,7 +542,7 @@ en: {
   aud_h:"Free quick audit of your profile",
   aud_get:"What you get:",
   aud_items:["a review of your bio, pinned posts and look: what stops people from messaging you","3 concrete fixes you can make today","which videos to repeat and which to drop","an honest answer on whether you even need my help"],
-  aud_label:"Instagram / TikTok handle", aud_ph:"@your_handle", aud_btn:"Get my audit",
+  aud_label:"Instagram / TikTok handle (optional)", aud_nick_none:"not provided", aud_ph:"@your_handle", aud_btn:"Get my audit",
   aud_reply_label:"Your Telegram or WhatsApp for my reply", aud_reply_ph:"@username or number",
   aud_under:"I'll send the review to the Telegram or WhatsApp you enter. No spam.",
   aud_sending:"Sending…",
@@ -862,16 +862,15 @@ $("#audit-form").addEventListener("submit", async e => {
   if (auditBusy || $("#website").value) return;
   const nick = $("#handle").value.trim();
   const contact = $("#reply").value.trim();
-  if (!nick || !contact) {
+  if (!contact) {
     // поле из одних пробелов: очищаем, чтобы браузер показал подсказку «заполните поле»
-    if (!nick) $("#handle").value = "";
-    if (!contact) $("#reply").value = "";
+    $("#reply").value = "";
     e.target.reportValidity();
     return;
   }
   $("#aud-fail").hidden = true;
   setAuditBusy(true);
-  const ok = await sendLeadConfirmed(leadBody("audit", T[lang].aud_msg.replace("{nick}", () => nick), nick, contact));
+  const ok = await sendLeadConfirmed(leadBody("audit", T[lang].aud_msg.replace("{nick}", () => nick || T[lang].aud_nick_none), nick, contact));
   setAuditBusy(false);
   if (!ok) { $("#aud-fail").hidden = false; return; }
   e.target.reset();
