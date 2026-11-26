@@ -69,10 +69,6 @@ header.top .wrap{position:relative;display:flex;align-items:center;justify-conte
 .hero .cta .btn{width:100%;min-height:72px}
 .me{justify-self:center;width:100%;max-width:320px;height:auto;margin-top:-36px}
 
-section.where{margin-top:64px}
-.where .wrap p+p{margin-top:12px}
-.where-list{font:400 clamp(22px,2.6vw,32px)/1.4 var(--serif)}
-
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 28px;border-radius:999px;
   border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:400 clamp(18px,2vw,22px)/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
@@ -171,6 +167,11 @@ details[open] summary::after{content:"−"}
 details p{padding:0 22px 20px;color:var(--muted);font-size:15px}
 
 footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer .privacy{margin-top:8px}
+
+.pay{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 20px}
+.pay li{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border:1px solid var(--acc-line);border-radius:999px;background:var(--acc-bg);font-size:14px}
+.pay svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* floating sum */
 .float{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:20;display:flex;align-items:center;gap:18px;
@@ -233,30 +234,24 @@ section.hero{margin-top:0;padding-top:28px}
   </div>
 </div></section>
 
-<section class="where"><div class="wrap">
-  <p class="eyebrow" data-i18n="where_h"></p>
-  <p class="where-list">Instagram · Facebook · YouTube · TikTok · VK · Telegram</p>
-  <p class="note" data-i18n="where_note"></p>
-</div></section>
-
 <section><div class="wrap">
   <h2 data-i18n="prob_h"></h2>
   <div class="cols" id="problems"></div>
 </div></section>
 
-<section id="services"><div class="wrap">
+<section id="services" data-goal-section="section_services"><div class="wrap">
   <h2 data-i18n="serv_h"></h2>
   <div class="grid g3" id="services-list"></div>
   <p class="note" style="margin-top:20px" data-i18n="serv_note"></p>
 </div></section>
 
-<section><div class="wrap">
+<section data-goal-section="section_how"><div class="wrap">
   <h2 data-i18n="how_h"></h2>
   <ol class="cols" id="steps"></ol>
   <div class="dash" id="need"></div>
 </div></section>
 
-<section id="calc" data-w="calc"><div class="wrap">
+<section id="calc" data-w="calc" data-goal-section="section_calc"><div class="wrap">
   <h2 data-i18n="calc_h"></h2>
   <p class="lead muted" data-i18n="calc_sub"></p>
   <div class="gift" id="gift">
@@ -292,7 +287,7 @@ section.hero{margin-top:0;padding-top:28px}
         <div id="addons"></div>
       </fieldset>
       <label class="f" for="nick" data-i18n="c_nick"></label>
-      <input type="text" id="nick" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <input type="text" id="nick" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false">
     </div>
   </div>
 
@@ -312,7 +307,7 @@ section.hero{margin-top:0;padding-top:28px}
   </div>
 </div></section>
 
-<section id="audit"><div class="wrap"><div class="dash">
+<section id="audit" data-goal-section="section_audit"><div class="wrap"><div class="dash">
   <h2 data-i18n="aud_h"></h2>
   <div class="aud-grid">
     <div>
@@ -322,8 +317,8 @@ section.hero{margin-top:0;padding-top:28px}
     <div>
       <form id="audit-form">
         <label class="f" for="handle" data-i18n="aud_label"></label>
-        <input type="text" id="handle" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input type="text" id="handle" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <input type="text" id="website" class="ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button type="submit" class="btn" data-i18n="aud_btn"></button>
       </form>
       <p class="note" data-i18n="aud_under"></p>
@@ -339,25 +334,27 @@ section.hero{margin-top:0;padding-top:28px}
   <a class="btn" id="rev-btn" target="_blank" rel="noopener" href="#" data-i18n="rev_btn"></a>
 </div></section>
 
-<section id="contacts"><div class="wrap">
+<section id="contacts" data-goal-section="section_contacts"><div class="wrap">
   <h2 data-i18n="con_h"></h2>
   <div class="grid" id="contacts-list" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
   <p class="note" style="margin-top:20px" data-i18n="con_note"></p>
 </div></section>
 
-<section><div class="wrap">
+<section data-goal-section="section_faq"><div class="wrap">
   <h2 data-i18n="faq_h"></h2>
   <div id="faq"></div>
 </div></section>
 </main>
 
-<footer><div class="wrap">Dimzon · <span data-i18n="foot"></span></div></footer>
+<footer><div class="wrap">Dimzon · <span data-i18n="foot"></span><p class="privacy" data-i18n="foot_privacy"></p></div></footer>
 
 <a class="float" id="float" href="#total"><span data-i18n="c_month"></span><b id="f-sum"></b></a>
 
 <script>
 "use strict";
 const CONFIG = {
+  metrikaId: 114701590,   // номер счётчика Яндекс Метрики; 0 = счётчик выключен (цели: docs/analytics.md)
+  metrikaHost: "dimzongithub.github.io",   // счётчик работает только на этом домене
   telegram: "dimzonru",
   whatsapp: "77077652477",   // номер не показывается, только в ссылке
   leadWebhook: "https://script.google.com/macros/s/AKfycbxNJ595Sb12f0fuDAj5VODjOjcYG7VQ5RYTsCufaZKedjw85b7jSEQh25eo3-evKRWlUQ/exec",               // ссылка /exec из Google Apps Script (scripts/apps-script/Code.gs); пусто = только Telegram-ссылка
@@ -388,7 +385,6 @@ ru: {
   hero_sub:"Беру на себя публикацию, монтаж и недельный отчёт. Раскладываю ваш ролик по всем доступным площадкам, показываю статистику.",
   hero_btn:"Бесплатный аудит профиля",
   hero_note:"Без предоплаты. Можно по договору. Ответ в течение дня.",
-  where_h:"Куда публикую", where_note:"И на другие площадки: список растёт. Какие подойдут именно вам, обсудим на созвоне.",
   prob_h:"Знакомо?",
   problems:[
     ["Снимаете, а выкладываете в одну-две соцсети.","Остальные площадки пустуют, хотя там тоже ваши клиенты.","Один ролик публикуется везде, вы ничего не дублируете руками."],
@@ -397,7 +393,7 @@ ru: {
   ],
   serv_h:"Услуги",
   services:[
-    ["Тариф «Reels везде»","Публикую ваши ролики на все доступные площадки и присылаю отчёт раз в неделю.","${plan1}/мес"],
+    ["Тариф «Reels везде»","Публикую ваши ролики в Instagram, Facebook, YouTube, TikTok, VK и Telegram и присылаю отчёт раз в неделю. Список площадок можно расширить по запросу.","${plan1}/мес"],
     ["Тариф «Рост»","Всё из «Reels везде» плюс сравнение с вашей нишей и 3 рекомендации в неделю.","${plan2}/мес"],
     ["Монтаж любой сложности","Присылаете исходники, получаете готовый ролик.","от ${editPerVideo} за ролик"],
     ["Перевод роликов RU↔EN","Субтитры или ИИ-озвучка: ролик понятен аудитории на обоих языках.","+${translate}/мес"],
@@ -446,15 +442,17 @@ ru: {
   rev_btn:"Стать одним из первых", rev_slot:"Место для первого клиента",
   rev_msg:"Здравствуйте. Хочу стать одним из первых клиентов со скидкой −50%.",
   con_h:"Напишите там, где вам удобно", con_note:"Отвечаю в течение дня.",
+  pay:["Российская карта","Зарубежная карта","Криптовалюта"],
   faq_h:"Вопросы",
   faq:[
-    ["Что нужно от вас","Ролики (или исходники для монтажа), доступ к вашим аккаунтам через официальное приглашение (пароли не нужны) и 15 минут на старте, чтобы договориться о задачах. Дальше вы просто снимаете."],
-    ["Вы гарантируете рост и заявки?","Нет, и никто не может честно это гарантировать. Я гарантирую стабильную публикацию на всех доступных площадках и отчёт, по которому видно, что работает."],
-    ["Можно взять только монтаж или только бота?","Да. Услуги можно брать по отдельности, калькулятор выше это учитывает."],
-    ["Как платить и можно ли отказаться?","Оплата в USDT или другими удобными способами, детали обсудим лично. Месячные услуги можно остановить в любой момент со следующего месяца."],
-    ["Работаете по договору?","Да, могу заключить с вами договор как физическое лицо. В нём пропишем, что я делаю, сколько это стоит, сроки и как прекратить работу. Месячные услуги можно остановить в любой момент со следующего месяца."]
+    ["Что нужно от вас","Ролики (или исходники для монтажа), доступ к вашим аккаунтам через официальное приглашение (пароли не нужны) и 15 минут на старте, чтобы договориться о задачах. Дальше вы просто снимаете.","need"],
+    ["Вы гарантируете рост и заявки?","Нет, и никто не может честно это гарантировать. Я гарантирую стабильную публикацию на всех доступных площадках и отчёт, по которому видно, что работает.","guarantee"],
+    ["Можно взять только монтаж или только бота?","Да. Услуги можно брать по отдельности, калькулятор выше это учитывает.","separate"],
+    ["Как платить и можно ли отказаться?","Оплатить можно любым удобным способом: российской или зарубежной картой, криптой. Месячные услуги можно остановить в любой момент со следующего месяца.","pay"],
+    ["Работаете по договору?","Да, могу заключить с вами договор как физическое лицо. В нём пропишем, что я делаю, сколько это стоит, сроки и как прекратить работу. Месячные услуги можно остановить в любой момент со следующего месяца.","contract"]
   ],
-  foot:"Видео и трафик для бизнеса"
+  foot:"Видео и трафик для бизнеса",
+  foot_privacy:"Сайт использует Яндекс Метрику и cookie и записывает действия на странице, чтобы улучшать сайт."
 },
 en: {
   title:"Dimzon — shoot once, publish everywhere",
@@ -464,7 +462,6 @@ en: {
   hero_sub:"I handle publishing, editing and a weekly report. I post your video on every platform available and show you the stats.",
   hero_btn:"Free profile audit",
   hero_note:"No prepayment. A contract is available. Reply within a day.",
-  where_h:"Where I publish", where_note:"Plus other platforms, and the list keeps growing. We pick the ones that suit you on a call.",
   prob_h:"Sound familiar?",
   problems:[
     ["You shoot, then post to one or two apps.","The rest sit empty, though your clients are there too.","One video goes everywhere. No copy-pasting by hand."],
@@ -473,7 +470,7 @@ en: {
   ],
   serv_h:"Services",
   services:[
-    ["\"Reels Everywhere\" plan","I publish your videos on every platform available and send a report once a week.","${plan1}/mo"],
+    ["\"Reels Everywhere\" plan","I publish your videos on Instagram, Facebook, YouTube, TikTok, VK and Telegram and send a report once a week. The list of platforms can be extended on request.","${plan1}/mo"],
     ["\"Growth\" plan","Everything in \"Reels Everywhere\", plus a comparison with your niche and 3 recommendations a week.","${plan2}/mo"],
     ["Editing, any complexity","Send raw footage, get a finished video.","from ${editPerVideo} per video"],
     ["RU↔EN translation","Subtitles or AI voice-over, so the same video works for both audiences.","+${translate}/mo"],
@@ -522,17 +519,41 @@ en: {
   rev_btn:"Be one of the first", rev_slot:"Spot for my first client",
   rev_msg:"Hello. I'd like to be one of the first clients at −50%.",
   con_h:"Message me wherever suits you", con_note:"I reply within a day.",
+  pay:["Russian card","International card","Crypto"],
   faq_h:"FAQ",
   faq:[
-    ["What I need from you","Your videos (or raw footage if you want editing), access to your accounts through an official invite (no passwords), and 15 minutes at the start to agree on goals. After that, you just shoot."],
-    ["Do you guarantee growth and leads?","No, and nobody honestly can. I guarantee steady publishing on every platform available and a report that shows what works."],
-    ["Can I get just editing or just a bot?","Yes. Services are à la carte, and the calculator above handles that."],
-    ["How do I pay, and can I stop?","Payment in USDT or other convenient ways, agreed in person. Monthly services can be stopped at any time from the next month."],
-    ["Do you work under a contract?","Yes, I can sign a contract with you as a private individual. It sets out what I do, the price, the timing and how to end the work. Monthly services can be stopped at any time from the next month."]
+    ["What I need from you","Your videos (or raw footage if you want editing), access to your accounts through an official invite (no passwords), and 15 minutes at the start to agree on goals. After that, you just shoot.","need"],
+    ["Do you guarantee growth and leads?","No, and nobody honestly can. I guarantee steady publishing on every platform available and a report that shows what works.","guarantee"],
+    ["Can I get just editing or just a bot?","Yes. Services are à la carte, and the calculator above handles that.","separate"],
+    ["How do I pay, and can I stop?","Pay whichever way suits you: with a Russian or international card, or in crypto. Monthly services can be stopped at any time from the next month.","pay"],
+    ["Do you work under a contract?","Yes, I can sign a contract with you as a private individual. It sets out what I do, the price, the timing and how to end the work. Monthly services can be stopped at any time from the next month.","contract"]
   ],
-  foot:"Video and traffic for business"
+  foot:"Video and traffic for business",
+  foot_privacy:"This site uses Yandex Metrica and cookies and records on-page activity to improve the site."
 }
 };
+
+/* ---- Яндекс Метрика ---- */
+// Не загружается при metrikaId = 0 и вне рабочего домена (file://, localhost), чтобы тесты не портили статистику.
+// Блокировщик или ошибка загрузки tag.js сайт не ломают.
+const metrikaOn = Number(CONFIG.metrikaId) > 0 &&
+  location.hostname.toLowerCase() === CONFIG.metrikaHost.toLowerCase();
+if (metrikaOn) {
+  try {
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<e.scripts.length;j++) { if (e.scripts[j].src===r) return; }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    window.ym(Number(CONFIG.metrikaId), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  } catch (e) {}
+}
+// единственное место отправки целей; в имя цели не передавать ничего из введённого человеком
+function goal(name) {
+  try {
+    if (metrikaOn && typeof window.ym === "function") window.ym(Number(CONFIG.metrikaId), "reachGoal", name);
+  } catch (e) {}
+}
 
 const $ = (s, r = document) => r.querySelector(s);
 const P = CONFIG.prices;
@@ -551,6 +572,17 @@ function detectLang() {
   return /^(ru|uk|be|kk)/i.test(l) ? "ru" : "en";
 }
 
+// значки способов оплаты: тонкие линии цвета акцента
+const PAY_ICONS = [
+  '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h5"/>',
+  '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 5.5-6 13.5 0 19M12 2.5c6 5.5 6 13.5 0 19"/>',
+  '<circle cx="12" cy="12" r="9.5"/><path d="M9.5 7.500h4a2.2 2.2 0 0 1 0 4.500h-4h4.600a2.250 2.250 0 0 1 0 4.500H9.5zM11 5.500v2M13.500 5.500v2M11 16.500v2M13.500 16.500v2"/>'
+];
+function payIcons() {
+  return '<ul class="pay">' + T[lang].pay.map((name, i) =>
+    `<li><svg viewBox="0 0 24 24" aria-hidden="true">${PAY_ICONS[i]}</svg>${esc(name)}</li>`).join("") + "</ul>";
+}
+
 /* ---- static markup built once per language ---- */
 function renderStatic() {
   const t = T[lang];
@@ -566,7 +598,7 @@ function renderStatic() {
   $("#need").innerHTML = `<h3 class="cap">${esc(t.faq[0][0])}</h3><p>${esc(t.faq[0][1])}</p>`;
   $("#aud-list").innerHTML = t.aud_items.map(i => `<li>${esc(i)}</li>`).join("");
   $("#reviews").innerHTML = [1, 2, 3].map(() => `<div class="card empty">${esc(t.rev_slot)}</div>`).join("");
-  $("#faq").innerHTML = t.faq.slice(1).map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+  $("#faq").innerHTML = t.faq.slice(1).map(f => `<details data-faq="${esc(f[2])}"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p>${f[2] === "pay" ? payIcons() : ""}</details>`).join("");
   $("#spots").textContent = t.c_spots.replace("{a}", CONFIG.spotsLeft).replace("{b}", CONFIG.spotsTotal);
   $("#gift").hidden = CONFIG.spotsLeft < 1;
   if (CONFIG.spotsLeft < 1) $("#disc").checked = false;
@@ -595,7 +627,7 @@ function renderStatic() {
     ["YouTube", CONFIG.youtube, "@DimzonTV"]
   ];
   $("#contacts-list").innerHTML = c.map(x =>
-    `<a class="card" target="_blank" rel="noopener" href="${esc(x[1])}"><h3>${x[0]}</h3><p>${esc(x[2])}</p></a>`).join("");
+    `<a class="card" data-goal="contact_${x[0].toLowerCase()}" target="_blank" rel="noopener" href="${esc(x[1])}"><h3>${x[0]}</h3><p>${esc(x[2])}</p></a>`).join("");
 }
 
 function setMeta() {
@@ -638,19 +670,20 @@ function calc() {
 
   const labels = Object.keys(t.addons).filter(k => on[k]).map(k => fillP(t.addons[k]).replace(/\s*\(.*\)$/, ""));
   const nick = $("#nick").value.trim() || "—";
-  lastSummary = t.sm_plan
+  let summary = t.sm_plan
     .replace("{plan}", t["plan" + planKey.slice(-1)].replace(/^[«"]|[»"]$/g, ""))
     .replace("{n}", lang === "ru" ? n + " " + (n % 10 === 1 && n % 100 !== 11 ? "ролик" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "ролика" : "роликов") : n + " videos")
     .replace("{opts}", labels.length ? labels.join(", ") : t.sm_none)
     .replace("{m}", (on.edit ? t.from : "") + money(month))
-    .replace("{o}", (on.ai ? t.from : "") + money(once))
-    .replace("{nick}", nick);
+    .replace("{o}", (on.ai ? t.from : "") + money(once));
   const sep = [];
   if (on.bot) sep.push(lang === "ru" ? "бот от " + money(P.bot) : "bot from " + money(P.bot));
   if (on.site) sep.push(lang === "ru" ? "сайт от " + money(P.site) : "website from " + money(P.site));
-  if (sep.length) lastSummary += " (" + t.sm_extra.replace("{x}", sep.join(", ")) + ")";
-  if ($("#disc").checked) lastSummary += lang === "ru" ? ". Хочу в первые три клиента (−50% на первый месяц: " + money(month * (1 - P.discount)) + ")." : ". I'd like a first-three spot (−50% on the first month: " + money(month * (1 - P.discount)) + ").";
-  $("#send").href = tgLink(lastSummary);
+  if (sep.length) summary += " (" + t.sm_extra.replace("{x}", sep.join(", ")) + ")";
+  if ($("#disc").checked) summary += lang === "ru" ? ". Хочу в первые три клиента (−50% на первый месяц: " + money(month * (1 - P.discount)) + ")." : ". I'd like a first-three spot (−50% on the first month: " + money(month * (1 - P.discount)) + ").";
+  lastSummary = summary.replace("{nick}", () => nick);
+  // В href ник не кладём: адрес ссылки видят Вебвизор, карта кликов и trackLinks. Полный текст подставляется в обработчике клика.
+  $("#send").href = tgLink(summary.replace("{nick}", "—"));
 }
 
 async function copyText(text) {
@@ -658,6 +691,7 @@ async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
   } catch (e) {}
   const ta = document.createElement("textarea");
+  ta.className = "ym-disable-keys ym-hide-content";   // в тексте есть ник: не записывать в Вебвизоре
   ta.value = text; ta.setAttribute("readonly", "");
   ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
   document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
@@ -687,9 +721,14 @@ function sendLead(kind, text, nick) {
     }).catch(() => {});
   } catch (e) {}
 }
-$("#send").addEventListener("click", () => {
+$("#send").addEventListener("click", e => {
+  e.preventDefault();   // открываем сами: в href текст без ника
   const nick = $("#nick").value.trim();
   sendLead("calc", lastSummary, nick);
+  goal("calc_send_tg");
+  const url = tgLink(lastSummary);
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null; else location.href = url;   // окно заблокировано (встроенный браузер): открываем здесь же
 });
 
 $("#audit-form").addEventListener("submit", e => {
@@ -697,6 +736,7 @@ $("#audit-form").addEventListener("submit", e => {
   const nick = $("#handle").value.trim();
   if (!nick) return;
   sendLead("audit", T[lang].aud_msg.replace("{nick}", nick), nick);
+  if (!$("#website").value) goal("audit_submit");
   window.open(tgLink(T[lang].aud_msg.replace("{nick}", nick)), "_blank", "noopener");
 });
 
@@ -724,6 +764,50 @@ if ("IntersectionObserver" in window) {
     fl.classList.toggle("show", st.calc && !st.total);
   });
   io.observe($("#calc")); io.observe($("#total"));
+}
+
+/* ---- цели Метрики (делегирование: блоки перерисовываются при смене языка) ---- */
+// capture-фаза: срабатывает до остальных обработчиков, пока lang ещё прежний
+const CLICK_GOALS = [[".hero .cta a", "hero_audit_click"], ["#copy", "calc_copy"], ["#rev-btn", "first_clients_click"]];
+document.addEventListener("click", e => {
+  const el = e.target instanceof Element ? e.target : null;
+  if (!el) return;
+  CLICK_GOALS.forEach(([sel, name]) => { if (el.closest(sel)) goal(name); });
+  const contact = el.closest("#contacts-list a[data-goal]");
+  if (contact) goal(contact.dataset.goal);
+  const lb = el.closest(".lang button");
+  if (lb && lb.dataset.lang !== lang) goal("lang_" + lb.dataset.lang);
+}, true);
+
+let calcUsed = false;
+function calcFirst(e) {
+  if (calcUsed || !(e.target instanceof Element)) return;
+  if (e.type === "click" && !e.target.closest("button, #send")) return;
+  calcUsed = true;
+  goal("calc_first_use");
+}
+["input", "change", "click"].forEach(type => $("#calc").addEventListener(type, calcFirst, true));
+$("#disc").addEventListener("change", e => { if (e.target.checked) goal("calc_discount_check"); });
+
+// toggle не всплывает, поэтому ловим на capture; считаем только открытие
+$("#faq").addEventListener("toggle", e => {
+  if (e.target.open && e.target.dataset.faq) goal("faq_" + e.target.dataset.faq);
+}, true);
+
+// раздел засчитан, если продержался на экране секунду: прокрутка «пролётом» по кнопке-якорю не считается
+if ("IntersectionObserver" in window) {
+  const timers = new Map();
+  const seen = new IntersectionObserver(es => {
+    es.forEach(e => {
+      clearTimeout(timers.get(e.target));
+      if (!e.isIntersecting) return;
+      timers.set(e.target, setTimeout(() => {
+        seen.unobserve(e.target);
+        goal(e.target.dataset.goalSection);
+      }, 1000));
+    });
+  }, { rootMargin: "0px 0px -25% 0px" });
+  document.querySelectorAll("[data-goal-section]").forEach(s => seen.observe(s));
 }
 
 setLang(detectLang());
