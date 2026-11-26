@@ -52,16 +52,30 @@ h3.cap{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);line-height:1.0
 
 /* header */
 header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{font:400 22px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:transparent;color:var(--ink);font:400 13px/1 var(--sans);letter-spacing:.12em;min-width:52px;min-height:40px;cursor:pointer}
 .lang button:hover{color:var(--accent)}
 .lang button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
 
+.tag{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:400 13px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+
+/* hero */
+.hero h1{font-size:clamp(34px,min(6.3vw,10vh),80px);line-height:1;margin-bottom:22px;white-space:pre-line}
+.hero .line{margin-bottom:26px}
+.hero-row{display:grid;grid-template-columns:minmax(0,720px) 1fr;gap:32px;align-items:start}
+.hero .cta{margin:26px 0 12px}
+.hero .cta .btn{width:100%;min-height:72px}
+.me{justify-self:center;width:100%;max-width:320px;height:auto;margin-top:-36px}
+
+section.where{margin-top:64px}
+.where .wrap p+p{margin-top:12px}
+.where-list{font:400 clamp(22px,2.6vw,32px)/1.4 var(--serif)}
+
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 28px;border-radius:999px;
-  border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:400 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+  border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:400 clamp(18px,2vw,22px)/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
 .btn:hover{background:#dcdc5a;border-color:#dcdc5a}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--accent);background:transparent}
@@ -72,6 +86,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .g3{grid-template-columns:repeat(3,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px}
 .card p{font-size:15px;color:var(--muted);margin-top:10px}
+.card.tariff{background:var(--acc-bg);border-color:var(--acc-line2)}
+.card.tariff h3{color:var(--accent)}
 a.card{display:block;text-decoration:none;color:var(--ink)}
 a.card:hover{border-color:var(--accent)}
 .card.empty{border:1px dashed var(--acc-line);background:transparent;color:var(--muted);text-align:center;padding:36px 26px;font-size:15px}
@@ -79,15 +95,25 @@ a.card:hover{border-color:var(--accent)}
 .cols{display:grid;gap:40px;grid-template-columns:repeat(3,1fr)}
 .cols>*{border-top:1px solid var(--line);padding-top:24px}
 .cols p{margin-top:12px}
-.dashli{position:relative;padding-left:22px;margin-top:10px}
-.dashli::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:2px;background:var(--accent)}
 .fix{color:var(--ink)}
-.cols .muted+.dashli,.cols .dashli{font-size:16px}
+.cols .offer{margin-top:18px;color:var(--accent);font-weight:400;font-size:16px}
+.cols .fix{margin-top:4px;font-size:16px}
 ul.dl li{position:relative;padding-left:22px;margin-top:10px}
 ul.dl li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:2px;background:var(--accent)}
 #need{margin-top:56px}
 #need p{max-width:720px;margin-top:16px}
 #need h3{margin-bottom:0}
+
+.gift[hidden]{display:none}
+.gift p{margin-top:12px}
+.gift .spots{color:var(--accent);font-weight:400}
+
+/* timeline */
+#steps{position:relative}
+#steps>li{border-top:0;padding-top:0}
+#steps::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:linear-gradient(90deg,rgba(207,207,64,.8),rgba(207,207,64,.08))}
+#steps .num{position:relative;display:inline-block;background:var(--bg);padding-right:18px}
+#steps>li+li .num{margin-left:-18px;padding-left:18px}
 
 /* calculator */
 .gift{border:1px dashed var(--acc-line2);border-radius:16px;padding:32px;margin:40px 0 40px;display:grid;gap:20px;grid-template-columns:1fr 1fr;align-items:center}
@@ -131,7 +157,7 @@ input[type=text]:focus-visible{outline:2px solid var(--accent);outline-offset:2p
 
 /* audit */
 .aud-grid{display:grid;gap:48px;grid-template-columns:1.1fr 1fr;align-items:start;margin-top:8px}
-#audit h2{font-size:clamp(30px,4.4vw,56px);margin-bottom:32px}
+#audit h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:32px}
 .aud-get{margin-bottom:8px;color:var(--ink)}
 #audit form .btn{margin-top:16px}
 #audit .note{margin-top:14px}
@@ -158,7 +184,7 @@ footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;bo
   .wrap{padding:0 18px}
   section{margin-top:80px}
   footer{margin-top:80px}
-  .hero{padding-top:0}
+  section.hero{padding-top:24px}
   .g3,.cols,.calc-cols,.gift,.aud-grid{grid-template-columns:1fr}
   .cols{gap:28px}
   .calc-cols{gap:0}
@@ -168,14 +194,25 @@ footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;bo
   .dash,.gift{padding:26px 20px}
   .total{padding:28px 20px}
   .float{display:none}
+  .hero h1{white-space:normal;font-size:clamp(30px,8.6vw,56px)}
+  .hero-row{grid-template-columns:1fr;gap:24px}
+  .me{max-width:240px;margin-top:0}
+  #steps{gap:28px}
+  #steps::before{left:19px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,rgba(207,207,64,.8),rgba(207,207,64,.08))}
+  #steps>li{padding-left:62px}
+  #steps .num,#steps>li+li .num{position:absolute;left:0;margin:0;width:40px;padding:6px 0;text-align:center}
+  #steps>li{position:relative;min-height:64px}
 }
-@media(min-width:861px){.hero{padding-top:56px}}
+@media(max-width:620px){.tag{display:none}}
+section.hero{margin-top:0;padding-top:28px}
+@media(min-width:861px){#problems>div{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top">Dimzon</a>
+  <span class="tag" data-i18n="tag"></span>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="ru" aria-pressed="true">RU</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -184,12 +221,22 @@ footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;bo
 
 <main id="top">
 <section class="hero"><div class="wrap">
-  <div class="eyebrow-row"><span data-i18n="eb_l"></span><span data-i18n="eb_r"></span></div>
   <h1 data-i18n="hero_h"></h1>
   <div class="line"></div>
-  <p class="lead" data-i18n="hero_sub"></p>
-  <p class="cta"><a class="btn" href="#audit" data-i18n="hero_btn"></a></p>
-  <p class="note" data-i18n="hero_note"></p>
+  <div class="hero-row">
+    <div>
+      <p class="lead" data-i18n="hero_sub"></p>
+      <p class="cta"><a class="btn" href="#audit" data-i18n="hero_btn"></a></p>
+      <p class="note" data-i18n="hero_note"></p>
+    </div>
+    <img class="me" src="dimzon.png" width="640" height="640" alt="Dimzon">
+  </div>
+</div></section>
+
+<section class="where"><div class="wrap">
+  <p class="eyebrow" data-i18n="where_h"></p>
+  <p class="where-list">Instagram · Facebook · YouTube · TikTok · VK · Telegram</p>
+  <p class="note" data-i18n="where_note"></p>
 </div></section>
 
 <section><div class="wrap">
@@ -212,8 +259,12 @@ footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;bo
 <section id="calc" data-w="calc"><div class="wrap">
   <h2 data-i18n="calc_h"></h2>
   <p class="lead muted" data-i18n="calc_sub"></p>
-  <div class="gift">
-    <h3 class="cap" data-i18n="c_badge"></h3>
+  <div class="gift" id="gift">
+    <div>
+      <h3 class="cap" data-i18n="c_badge"></h3>
+      <p class="muted small" data-i18n="c_gift_text"></p>
+      <p class="spots" id="spots"></p>
+    </div>
     <label class="opt"><input type="checkbox" id="disc"><i class="box"></i><span class="tx" data-i18n="c_disc"></span></label>
   </div>
   <div class="calc-cols">
@@ -324,153 +375,160 @@ const CONFIG = {
     setup: 50,                     // запуск, разово
     discount: 0.5                  // -50% на месячную часть первого месяца
   },
-  videosMin: 4, videosMax: 30
+  videosMin: 4, videosMax: 30,
+  spotsTotal: 3, spotsLeft: 3   // скидка первым клиентам: уменьшать spotsLeft после каждого нового клиента; 0 = блок скрыт
 };
 
 const T = {
 ru: {
   title:"Dimzon — ролик один раз, публикация везде",
   desc:"Публикация видео на все доступные площадки, монтаж и недельный отчёт. Бесплатный аудит профиля.",
-  eb_l:"Услуги", eb_r:"Dimzon · видео и трафик",
-  hero_h:"Снимите ролик один раз, а он выйдет везде. И вы увидите, какой приносит заявки.",
-  hero_sub:"Берём на себя публикацию, монтаж и недельный отчёт. Вы снимаете, мы раскладываем по всем доступным площадкам и показываем, что реально сработало.",
+  tag:"Видео и трафик", offer:"Я предлагаю:",
+  hero_h:"Снимите ролик один\nраз – он выйдет везде.\nВы увидите, какой канал\nприносит заявки лучше.",
+  hero_sub:"Беру на себя публикацию, монтаж и недельный отчёт. Раскладываю ваш ролик по всем доступным площадкам, показываю статистику.",
   hero_btn:"Бесплатный аудит профиля",
-  hero_note:"Без договоров и предоплаты. Ответ в течение дня.",
+  hero_note:"Без предоплаты. Можно по договору. Ответ в течение дня.",
+  where_h:"Куда публикую", where_note:"И на другие площадки: список растёт. Какие подойдут именно вам, обсудим на созвоне.",
   prob_h:"Знакомо?",
   problems:[
     ["Снимаете, а выкладываете в одну-две соцсети.","Остальные площадки пустуют, хотя там тоже ваши клиенты.","Один ролик публикуется везде, вы ничего не дублируете руками."],
     ["Не понятно, какой ролик работает.","Просмотры есть, а откуда пришли заявки, неясно.","Еженедельный отчёт: что зашло, что нет, что снимать дальше."],
-    ["Монтаж и публикация съедают время.","Вместо продаж вы режете, подписываете и грузите.","Монтаж, субтитры и выкладку делаем мы."]
+    ["Монтаж и публикация съедают время.","Вместо продаж вы режете, подписываете и грузите.","Монтаж, субтитры и выкладку беру на себя."]
   ],
   serv_h:"Услуги",
   services:[
-    ["«Reels везде»","Публикуем ваши ролики на все доступные площадки и присылаем отчёт раз в неделю.","${plan1}/мес"],
-    ["«Рост»","Всё из «Reels везде» плюс сравнение с вашей нишей и 3 рекомендации в неделю.","${plan2}/мес"],
+    ["Тариф «Reels везде»","Публикую ваши ролики на все доступные площадки и присылаю отчёт раз в неделю.","${plan1}/мес"],
+    ["Тариф «Рост»","Всё из «Reels везде» плюс сравнение с вашей нишей и 3 рекомендации в неделю.","${plan2}/мес"],
     ["Монтаж любой сложности","Присылаете исходники, получаете готовый ролик.","от ${editPerVideo} за ролик"],
     ["Перевод роликов RU↔EN","Субтитры или ИИ-озвучка: ролик понятен аудитории на обоих языках.","+${translate}/мес"],
     ["Автоответ по кодовому слову","Человек пишет слово в комментарии и сразу получает ваше сообщение в личку.","+${autoreply}/мес"],
     ["ИИ-менеджер в Telegram + архив контента","Отвечает на типовые вопросы, а все ваши материалы лежат по топикам.","от ${aiOnce} разово + ${aiMonthly}/мес"],
     ["Telegram-бот","Принимает заявки и отвечает клиентам, пока вы заняты.","от ${bot}"],
-    ["Сайт","Одностраничник или небольшой сайт под вашу услугу. Делает наш партнёр, мы передаём вас лично.","от ${site}"],
-    ["Запуск","Подключаем площадки и разбираем профиль.","${setup} разово"]
+    ["Сайт","Одностраничник или небольшой сайт под вашу услугу. Делает мой партнёр, передаю вас лично.","от ${site}"],
+    ["Запуск","Подключаю площадки и разбираю профиль.","${setup} разово"]
   ],
-  serv_note:"Цены ориентировочные, точную сумму называем после аудита.",
+  serv_note:"Цены ориентировочные, точную сумму называю после аудита.",
   calc_h:"Соберите свой пакет",
-  calc_sub:"Двигайте ползунок, сумма считается сразу.",
+  calc_sub:"Поставьте галочки, сумма считается сразу.",
   c_plan:"Тариф",
   plan1:"«Reels везде»", plan2:"«Рост»",
   c_videos:"Роликов в месяц", c_videos_note:"От 4 до 30 в месяц.",
   c_platforms:"Площадки: все доступные",
   c_addons:"Дополнительно",
   addons:{edit:"Монтаж любой сложности (от ${editPerVideo} за ролик)",translate:"Перевод RU↔EN",autoreply:"Автоответ по кодовому слову",ai:"ИИ-менеджер в Telegram",bot:"Telegram-бот",site:"Сайт"},
-  c_disc:"Я среди первых трёх",
+  c_disc:"Хочу занять место со скидкой",
+  c_gift_text:"Скидку на первый месяц получают первые три клиента, с которыми я начну работать. Место закрепляю за вами, когда отвечаю на заявку.",
+  c_spots:"Свободно мест: {a} из {b}",
   c_nick:"Ваш ник (необязательно)",
   c_badge:"−50% первым трём",
   c_month:"Итого в месяц", c_once:"Разово",
   from:"от ",
   c_setup:"Запуск ${SETUP} входит в разовую сумму.",
   c_first:"Первый месяц: ${a} вместо ${b} (за отзыв и кейс)",
-  c_disclaimer:"Это предварительный расчёт. Итог подтвердим после аудита.",
+  c_disclaimer:"Это предварительный расчёт. Итог подтвержу после аудита.",
   c_copy:"Скопировать выбор", c_send:"Отправить в Telegram", c_copied:"Скопировано",
   c_copyfail:"Не удалось скопировать. Выделите текст и скопируйте вручную.",
-  c_site:"Сайт: от ${site}, оценим отдельно",
-  c_bot:"Telegram-бот: от ${bot}, оценим отдельно",
+  c_site:"Сайт: от ${site}, оценю отдельно",
+  c_bot:"Telegram-бот: от ${bot}, оценю отдельно",
   sm_plan:'Мой выбор: тариф «{plan}», {n}/мес, площадки: все доступные. Опции: {opts}. Итого в месяц: {m}, разово: {o}. Мой ник: {nick}',
   sm_none:"нет", sm_extra:"отдельно оценить: {x}",
-  how_h:"Как подключаемся",
-  steps:["Аудит. Вы присылаете ник, мы смотрим профиль и возвращаемся с разбором. Бесплатно.","Подключение. Привязываем ваши аккаунты, договариваемся о тарифе и формате. Это занимает пару дней.","Работаем. Вы снимаете, мы монтируем и публикуем. Раз в неделю приходит отчёт."],
+  how_h:"Как начать",
+  steps:["Аудит. Вы присылаете ник, я смотрю профиль и возвращаюсь с разбором. Бесплатно.","Подключение. Привязываю ваши аккаунты, согласуем тариф и формат. Это занимает пару дней.","Работа. Вы снимаете, я монтирую и публикую. Раз в неделю приходит отчёт."],
   aud_h:"Бесплатный экспресс-аудит вашего профиля",
   aud_get:"Что вы получите:",
-  aud_items:["разбор шапки, закрепов и оформления: что мешает человеку написать вам;","3 конкретных правки, которые можно внести сегодня;","какие ролики стоит повторить, а какие нет;","честный ответ, нужна ли вам наша помощь."],
-  aud_label:"Ник в Instagram/TikTok", aud_ph:"@ваш_ник", aud_btn:"Получить аудит",
-  aud_under:"Пришлём разбор в Telegram или WhatsApp. Спама не будет.",
-  aud_honest:"Мы не обещаем конкретных цифр охватов и заявок: они зависят от вашего продукта и роликов. Обещаем регулярную публикацию и понятный отчёт.",
+  aud_items:["разбор шапки, закрепов и оформления: что мешает человеку написать вам","3 конкретных правки, которые можно внести сегодня","какие ролики стоит повторить, а какие нет","честный ответ, нужна ли вам моя помощь"],
+  aud_label:"Ник в Instagram / TikTok", aud_ph:"@ваш_ник", aud_btn:"Получить аудит",
+  aud_under:"Пришлю разбор в Telegram или WhatsApp. Спама не будет.",
+  aud_honest:"Я не обещаю конкретных цифр охватов и заявок: они зависят от вашего продукта и роликов. Обещаю регулярную публикацию и понятный отчёт.",
   aud_msg:"Здравствуйте. Хочу бесплатный экспресс-аудит профиля. Мой ник: {nick}",
   rev_h:"Здесь будут отзывы первых клиентов",
-  rev_text:"Мы только начинаем и берём первых клиентов со скидкой −50% на первый месяц. Взамен просим честный отзыв и разрешение рассказать, что получилось.",
+  rev_text:"Я только начинаю и беру первых клиентов со скидкой −50% на первый месяц. Взамен прошу честный отзыв и разрешение рассказать, что получилось.",
   rev_btn:"Стать одним из первых", rev_slot:"Место для первого клиента",
   rev_msg:"Здравствуйте. Хочу стать одним из первых клиентов со скидкой −50%.",
-  con_h:"Напишите там, где вам удобно", con_note:"Отвечаем в течение дня.",
+  con_h:"Напишите там, где вам удобно", con_note:"Отвечаю в течение дня.",
   faq_h:"Вопросы",
   faq:[
-    ["Что нужно от меня?","Ролики (или исходники для монтажа), доступ к вашим аккаунтам через официальное приглашение (пароли не нужны) и 15 минут на старте, чтобы договориться о задачах. Дальше вы просто снимаете."],
-    ["Почему TikTok сначала идёт в черновики?","TikTok пока не даёт нам публиковать напрямую для чужих аккаунтов: приложение проходит проверку. Поэтому мы кладём ролик в черновики и выкладываем вручную из отдельного профиля браузера на каждого клиента. Результат для вас тот же, просто чуть медленнее. Как только проверка пройдена, публикация станет автоматической."],
-    ["Вы гарантируете рост и заявки?","Нет, и никто не может честно это гарантировать. Мы гарантируем стабильную публикацию на всех доступных площадках и отчёт, по которому видно, что работает."],
+    ["Что нужно от вас","Ролики (или исходники для монтажа), доступ к вашим аккаунтам через официальное приглашение (пароли не нужны) и 15 минут на старте, чтобы договориться о задачах. Дальше вы просто снимаете."],
+    ["Вы гарантируете рост и заявки?","Нет, и никто не может честно это гарантировать. Я гарантирую стабильную публикацию на всех доступных площадках и отчёт, по которому видно, что работает."],
     ["Можно взять только монтаж или только бота?","Да. Услуги можно брать по отдельности, калькулятор выше это учитывает."],
-    ["Как платить и можно ли отказаться?","Оплата в USDT или другими удобными способами, детали согласуем лично. Месячные услуги можно остановить в любой момент со следующего месяца."]
+    ["Как платить и можно ли отказаться?","Оплата в USDT или другими удобными способами, детали обсудим лично. Месячные услуги можно остановить в любой момент со следующего месяца."],
+    ["Работаете по договору?","Да, могу заключить с вами договор как физическое лицо. В нём пропишем, что я делаю, сколько это стоит, сроки и как прекратить работу. Месячные услуги можно остановить в любой момент со следующего месяца."]
   ],
   foot:"Видео и трафик для бизнеса"
 },
 en: {
   title:"Dimzon — shoot once, publish everywhere",
   desc:"Video publishing on every available platform, editing and a weekly report. Free profile audit.",
-  eb_l:"Services", eb_r:"Dimzon · video and traffic",
-  hero_h:"Shoot a video once. It goes everywhere, and you see which one brings you leads.",
-  hero_sub:"We handle publishing, editing and a weekly report. You shoot; we post to every platform available and show you what actually worked.",
+  tag:"Video and traffic", offer:"What I offer:",
+  hero_h:"Shoot a video once –\nit goes everywhere.\nSee which channel\nbrings more leads.",
+  hero_sub:"I handle publishing, editing and a weekly report. I post your video on every platform available and show you the stats.",
   hero_btn:"Free profile audit",
-  hero_note:"No contracts, no prepayment. Reply within a day.",
+  hero_note:"No prepayment. A contract is available. Reply within a day.",
+  where_h:"Where I publish", where_note:"Plus other platforms, and the list keeps growing. We pick the ones that suit you on a call.",
   prob_h:"Sound familiar?",
   problems:[
     ["You shoot, then post to one or two apps.","The rest sit empty, though your clients are there too.","One video goes everywhere. No copy-pasting by hand."],
     ["No idea which video actually works.","Views come in, but you can't tell where the leads came from.","A weekly report: what landed, what didn't, what to shoot next."],
-    ["Editing and posting eat your time.","Instead of selling, you're trimming, captioning and uploading.","We edit, caption and publish."]
+    ["Editing and posting eat your time.","Instead of selling, you're trimming, captioning and uploading.","I take care of editing, captions and posting."]
   ],
   serv_h:"Services",
   services:[
-    ["\"Reels Everywhere\"","We publish your videos on every platform available and send a report once a week.","${plan1}/mo"],
-    ["\"Growth\"","Everything in \"Reels Everywhere\", plus a comparison with your niche and 3 recommendations a week.","${plan2}/mo"],
+    ["\"Reels Everywhere\" plan","I publish your videos on every platform available and send a report once a week.","${plan1}/mo"],
+    ["\"Growth\" plan","Everything in \"Reels Everywhere\", plus a comparison with your niche and 3 recommendations a week.","${plan2}/mo"],
     ["Editing, any complexity","Send raw footage, get a finished video.","from ${editPerVideo} per video"],
     ["RU↔EN translation","Subtitles or AI voice-over, so the same video works for both audiences.","+${translate}/mo"],
     ["Keyword auto-reply","Someone comments a keyword and gets your message in their DMs right away.","+${autoreply}/mo"],
     ["AI manager in Telegram + content archive","Answers routine questions, and all your materials are sorted into topics.","from ${aiOnce} one-time + ${aiMonthly}/mo"],
     ["Telegram bot","Takes requests and answers clients while you're busy.","from ${bot}"],
-    ["Website","A one-pager or small site for your offer. Built by our partner; we hand you over personally.","from ${site}"],
-    ["Setup","We connect your platforms and review your profile.","${setup} one-time"]
+    ["Website","A one-pager or small site for your offer. Built by my partner; I introduce you personally.","from ${site}"],
+    ["Setup","I connect your platforms and review your profile.","${setup} one-time"]
   ],
-  serv_note:"Prices are a guide; we confirm the exact amount after the audit.",
+  serv_note:"Prices are a guide; I confirm the exact amount after the audit.",
   calc_h:"Build your package",
-  calc_sub:"Move the slider, the total updates instantly.",
+  calc_sub:"Tick the boxes, the total updates instantly.",
   c_plan:"Plan",
   plan1:"\"Reels Everywhere\"", plan2:"\"Growth\"",
   c_videos:"Videos per month", c_videos_note:"From 4 to 30 per month.",
   c_platforms:"Platforms: all available",
   c_addons:"Add-ons",
   addons:{edit:"Editing, any complexity (from ${editPerVideo} per video)",translate:"RU↔EN translation",autoreply:"Keyword auto-reply",ai:"AI manager in Telegram",bot:"Telegram bot",site:"Website"},
-  c_disc:"I'm among the first three",
+  c_disc:"I want a discounted spot",
+  c_gift_text:"The first-month discount goes to the first three clients I start working with. I confirm your spot when I reply to your request.",
+  c_spots:"Spots left: {a} of {b}",
   c_nick:"Your handle (optional)",
   c_badge:"−50% for the first three",
   c_month:"Total per month", c_once:"One-time",
   from:"from ",
   c_setup:"The ${SETUP} setup fee is included in the one-time amount.",
   c_first:"First month: ${a} instead of ${b} (in return for a review and case study)",
-  c_disclaimer:"This is an estimate. We confirm the final price after the audit.",
+  c_disclaimer:"This is an estimate. I confirm the final price after the audit.",
   c_copy:"Copy my selection", c_send:"Send to Telegram", c_copied:"Copied",
   c_copyfail:"Could not copy. Please select the text and copy it manually.",
   c_site:"Website: from ${site}, quoted separately",
   c_bot:"Telegram bot: from ${bot}, quoted separately",
   sm_plan:'My selection: "{plan}" plan, {n}/mo, platforms: all available. Add-ons: {opts}. Total per month: {m}, one-time: {o}. My handle: {nick}',
   sm_none:"none", sm_extra:"quoted separately: {x}",
-  how_h:"How we start",
-  steps:["Audit. You send your handle, we review the profile and come back with notes. Free.","Setup. We link your accounts and agree on the plan and format. A couple of days.","Go. You shoot, we edit and publish. A report lands once a week."],
+  how_h:"How to start",
+  steps:["Audit. You send your handle, I review the profile and come back with notes. Free.","Setup. I link your accounts and we agree on the plan and format. A couple of days.","Go. You shoot, I edit and publish. A report lands once a week."],
   aud_h:"Free quick audit of your profile",
   aud_get:"What you get:",
-  aud_items:["a review of your bio, pinned posts and look: what stops people from messaging you;","3 concrete fixes you can make today;","which videos to repeat and which to drop;","an honest answer on whether you even need our help."],
-  aud_label:"Instagram/TikTok handle", aud_ph:"@your_handle", aud_btn:"Get my audit",
-  aud_under:"We'll send it via Telegram or WhatsApp. No spam.",
-  aud_honest:"We don't promise specific reach or lead numbers: they depend on your product and your videos. We promise steady publishing and a clear report.",
+  aud_items:["a review of your bio, pinned posts and look: what stops people from messaging you","3 concrete fixes you can make today","which videos to repeat and which to drop","an honest answer on whether you even need my help"],
+  aud_label:"Instagram / TikTok handle", aud_ph:"@your_handle", aud_btn:"Get my audit",
+  aud_under:"I'll send it via Telegram or WhatsApp. No spam.",
+  aud_honest:"I don't promise specific reach or lead numbers: they depend on your product and your videos. I promise steady publishing and a clear report.",
   aud_msg:"Hello. I'd like a free quick profile audit. My handle: {nick}",
   rev_h:"Your review could go here",
-  rev_text:"We're just getting started and taking our first clients at −50% for the first month. In return, we ask for an honest review and permission to share what worked.",
-  rev_btn:"Be one of the first", rev_slot:"Spot for our first client",
+  rev_text:"I'm just getting started and taking my first clients at −50% for the first month. In return, I ask for an honest review and permission to share what worked.",
+  rev_btn:"Be one of the first", rev_slot:"Spot for my first client",
   rev_msg:"Hello. I'd like to be one of the first clients at −50%.",
-  con_h:"Message us wherever suits you", con_note:"We reply within a day.",
+  con_h:"Message me wherever suits you", con_note:"I reply within a day.",
   faq_h:"FAQ",
   faq:[
-    ["What do you need from me?","Your videos (or raw footage if you want editing), access to your accounts through an official invite (no passwords), and 15 minutes at the start to agree on goals. After that, you just shoot."],
-    ["Why does TikTok go to drafts first?","TikTok doesn't yet let us publish directly to other people's accounts: our app is still under review. So we save the video as a draft and post it by hand from a separate browser profile for each client. For you the result is the same, just a bit slower. Once the review is done, posting becomes automatic."],
-    ["Do you guarantee growth and leads?","No, and nobody honestly can. We guarantee steady publishing on every platform available and a report that shows what works."],
+    ["What I need from you","Your videos (or raw footage if you want editing), access to your accounts through an official invite (no passwords), and 15 minutes at the start to agree on goals. After that, you just shoot."],
+    ["Do you guarantee growth and leads?","No, and nobody honestly can. I guarantee steady publishing on every platform available and a report that shows what works."],
     ["Can I get just editing or just a bot?","Yes. Services are à la carte, and the calculator above handles that."],
-    ["How do I pay, and can I stop?","Payment in USDT or other convenient ways, agreed in person. Monthly services can be stopped at any time from the next month."]
+    ["How do I pay, and can I stop?","Payment in USDT or other convenient ways, agreed in person. Monthly services can be stopped at any time from the next month."],
+    ["Do you work under a contract?","Yes, I can sign a contract with you as a private individual. It sets out what I do, the price, the timing and how to end the work. Monthly services can be stopped at any time from the next month."]
   ],
   foot:"Video and traffic for business"
 }
@@ -498,9 +556,9 @@ function renderStatic() {
   const t = T[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = String(t[el.dataset.i18n]).replace("${SETUP}", "$" + CONFIG.prices.setup); });
   $("#problems").innerHTML = t.problems.map(p =>
-    `<div><h3>${esc(p[0])}</h3><p class="muted">${esc(p[1])}</p><p class="dashli fix">${esc(p[2])}</p></div>`).join("");
+    `<div><h3>${esc(p[0])}</h3><p class="muted">${esc(p[1])}</p><p class="offer">${esc(t.offer)}</p><p class="fix">${esc(p[2])}</p></div>`).join("");
   $("#services-list").innerHTML = t.services.map((s, i) =>
-    `<div class="card"><div class="num">${String(i + 1).padStart(2, "0")}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="price">${esc(fillP(s[2]))}</span></div>`).join("");
+    `<div class="card${i < 2 ? " tariff" : ""}"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="price">${esc(fillP(s[2]))}</span></div>`).join("");
   $("#steps").innerHTML = t.steps.map((s, n) => {
     const i = s.indexOf(". ");
     return `<li><div class="num">${String(n + 1).padStart(2, "0")}</div><h3 class="cap">${esc(s.slice(0, i))}</h3><p class="muted">${esc(s.slice(i + 2))}</p></li>`;
@@ -509,6 +567,9 @@ function renderStatic() {
   $("#aud-list").innerHTML = t.aud_items.map(i => `<li>${esc(i)}</li>`).join("");
   $("#reviews").innerHTML = [1, 2, 3].map(() => `<div class="card empty">${esc(t.rev_slot)}</div>`).join("");
   $("#faq").innerHTML = t.faq.slice(1).map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+  $("#spots").textContent = t.c_spots.replace("{a}", CONFIG.spotsLeft).replace("{b}", CONFIG.spotsTotal);
+  $("#gift").hidden = CONFIG.spotsLeft < 1;
+  if (CONFIG.spotsLeft < 1) $("#disc").checked = false;
   $("#lbl-plan1").textContent = t.plan1;
   $("#lbl-plan2").textContent = t.plan2;
   $("#pr-plan1").textContent = money(P.plan1) + (lang === "ru" ? "/мес" : "/mo");
