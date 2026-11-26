@@ -64,10 +64,13 @@ header.top .wrap{position:relative;display:flex;align-items:center;justify-conte
 /* hero */
 .hero h1{font-size:clamp(34px,min(6.3vw,10vh),80px);line-height:1;margin-bottom:22px;white-space:pre-line}
 .hero .line{margin-bottom:26px}
-.hero-row{display:grid;grid-template-columns:minmax(0,720px) 1fr;gap:32px;align-items:start}
+.hero-row{display:grid;grid-template-columns:minmax(0,720px) minmax(200px,1fr);gap:32px;align-items:start}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:clamp(17px,1.55vw,20px);white-space:pre-line}
+.hero .note{line-height:1.4}
 .hero .cta{margin:26px 0 12px}
 .hero .cta .btn{width:100%;min-height:72px}
-.me{justify-self:center;width:100%;max-width:320px;height:auto;margin-top:-36px}
+.me{--me:250px;justify-self:center;align-self:end;width:var(--me);max-width:100%;height:auto;margin:-90px 0 calc(4px - var(--me) * .03)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 28px;border-radius:999px;
@@ -210,7 +213,8 @@ footer .privacy{margin-top:8px}
   .float{display:none}
   .hero h1{white-space:normal;font-size:clamp(30px,8.6vw,56px)}
   .hero-row{grid-template-columns:1fr;gap:24px}
-  .me{max-width:240px;margin-top:0}
+  .hero .lead{white-space:normal}
+  .me{--me:220px;margin:0}
   #steps{gap:28px}
   #steps::before{left:19px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,rgba(207,207,64,.8),rgba(207,207,64,.08))}
   #steps>li{padding-left:62px}
@@ -408,8 +412,8 @@ ru: {
   title:"Dimzon — ролик один раз, публикация везде",
   desc:"Публикация видео на все доступные площадки, монтаж и недельный отчёт. Бесплатный аудит профиля.",
   tag:"Видео и трафик", offer:"Я предлагаю:",
-  hero_h:"Снимите ролик один\nраз – он выйдет везде.\nВы увидите, какой канал\nприносит заявки лучше.",
-  hero_sub:"Беру на себя публикацию, монтаж и недельный отчёт. Раскладываю ваш ролик по всем доступным площадкам, показываю статистику.",
+  hero_h:"Снимите *ролик* один\nраз – он выйдет *везде*.\nВы увидите, какой канал\nприносит заявки лучше.",
+  hero_sub:"Беру на себя публикацию, монтаж и недельный отчёт. Раскладываю\nваш ролик по всем доступным площадкам, показываю статистику.",
   hero_btn:"Бесплатный аудит профиля",
   hero_note:"Без предоплаты. Можно по договору. Ответ в течение дня.",
   prob_h:"Знакомо?",
@@ -490,8 +494,8 @@ en: {
   title:"Dimzon — shoot once, publish everywhere",
   desc:"Video publishing on every available platform, editing and a weekly report. Free profile audit.",
   tag:"Video and traffic", offer:"What I offer:",
-  hero_h:"Shoot a video once –\nit goes everywhere.\nSee which channel\nbrings more leads.",
-  hero_sub:"I handle publishing, editing and a weekly report. I post your video on every platform available and show you the stats.",
+  hero_h:"Shoot a *video* once –\nit goes *everywhere*.\nSee which channel\nbrings more leads.",
+  hero_sub:"I handle publishing, editing and a weekly report. I post your video\non every platform available and show you the stats.",
   hero_btn:"Free profile audit",
   hero_note:"No prepayment. A contract is available. Reply within a day.",
   prob_h:"Sound familiar?",
@@ -625,6 +629,7 @@ function payIcons() {
 function renderStatic() {
   const t = T[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = String(t[el.dataset.i18n]).replace("${SETUP}", "$" + CONFIG.prices.setup); });
+  $(".hero h1").innerHTML = esc(t.hero_h).replace(/\*([^*]+)\*/g, "<em>$1</em>"); // *слово* = жёлтым
   $("#problems").innerHTML = t.problems.map(p =>
     `<div><h3>${esc(p[0])}</h3><p class="muted">${esc(p[1])}</p><p class="offer">${esc(t.offer)}</p><p class="fix">${esc(p[2])}</p></div>`).join("");
   $("#services-list").innerHTML = t.services.map((s, i) =>
