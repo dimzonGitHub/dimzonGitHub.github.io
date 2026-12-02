@@ -385,7 +385,7 @@ section.hero{margin-top:0;padding-top:28px}
 "use strict";
 const CONFIG = {
   metrikaId: 114701590,   // номер счётчика Яндекс Метрики; 0 = счётчик выключен (цели: docs/analytics.md)
-  metrikaHost: "dimzongithub.github.io",   // счётчик работает только на этом домене
+  metrikaHost: "dimzon.ru,www.dimzon.ru,dimzongithub.github.io",   // счётчик работает только на этих доменах (через запятую)
   telegram: "dimzonru",
   whatsapp: "77077652477",   // номер не показывается, только в ссылке
   leadWebhook: "https://script.google.com/macros/s/AKfycbxNJ595Sb12f0fuDAj5VODjOjcYG7VQ5RYTsCufaZKedjw85b7jSEQh25eo3-evKRWlUQ/exec",               // ссылка /exec из Google Apps Script (scripts/apps-script/Code.gs); пусто = только Telegram-ссылка
@@ -578,7 +578,7 @@ en: {
 // Не загружается при metrikaId = 0 и вне рабочего домена (file://, localhost), чтобы тесты не портили статистику.
 // Блокировщик или ошибка загрузки tag.js сайт не ломают.
 const metrikaOn = Number(CONFIG.metrikaId) > 0 &&
-  location.hostname.toLowerCase() === CONFIG.metrikaHost.toLowerCase();
+  CONFIG.metrikaHost.toLowerCase().split(",").indexOf(location.hostname.toLowerCase()) !== -1;
 if (metrikaOn) {
   try {
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
