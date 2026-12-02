@@ -588,6 +588,8 @@ if (metrikaOn) {
     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
     window.ym(Number(CONFIG.metrikaId), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   } catch (e) {}
+  // Microsoft Clarity: записи сессий и карты скролла (только на рабочем домене)
+  try { (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zmw5a15bcb"); } catch (e) {}
 }
 // единственное место отправки целей; в имя цели не передавать ничего из введённого человеком
 function goal(name) {
