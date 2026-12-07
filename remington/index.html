@@ -47,6 +47,7 @@ fieldset{border:0;min-width:0;margin-bottom:18px}fieldset[hidden],[hidden]{displ
 @media print{.terms::details-content{content-visibility:visible;display:block}.total{position:static}}
 @media(max-width:860px){.cards{grid-template-columns:1fr}.wrap{padding:22px 14px 48px}.opt{flex-wrap:wrap;gap:10px}.opt .tx{flex-basis:calc(100% - 32px)}.opt .pr{width:100%;text-align:left;padding-left:30px}.total{padding:10px 14px;gap:4px 18px}.total>.lbl{width:100%}.total b{font-size:20px}.sw{display:flex}.sw button{flex:1;padding:10px}}
 .send{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.send p:empty{display:none}.send~.terms{margin-top:22px}.send input,.send textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:300 16px/1.4 var(--sans)}.send textarea{resize:vertical}.send .btn{margin:0;background:var(--accent);color:var(--bg)}.send .btn:disabled{opacity:.55;cursor:default}.send a{color:var(--accent)}
+.done{width:min(420px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;background:var(--card);color:var(--ink);border:1px solid var(--al);border-radius:16px;text-align:center}.done::backdrop{background:rgba(0,0,0,.7)}.done div{padding:28px 22px;display:grid;gap:20px}.done .btn{background:var(--accent);color:var(--bg)}html:has(.done[open]){overflow:hidden}
 </style>
 </head>
 <body>
@@ -69,6 +70,7 @@ fieldset{border:0;min-width:0;margin-bottom:18px}fieldset[hidden],[hidden]{displ
 <button type="submit" class="btn" id="go">Отправить</button>
 <p class="small" id="st" role="status"></p>
 </form>
+<dialog class="done" id="done" aria-labelledby="done-text"><div><p id="done-text">Спасибо, ваш заказ получен. В ближайшее время я вам отвечу. Пожалуйста, ожидайте.</p><button type="button" class="btn" id="done-close">Закрыть</button></div></dialog>
 <details class="all terms"><summary>Условия</summary>
 <div class="box"><ul class="dl">
 <li>Запуск занимает 2 недели: это наша часть, при доступах в первые два дня; правки на сайте делает ваш программист.</li>
@@ -120,7 +122,8 @@ document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{shop=b.datase
 update();
 let was;onbeforeprint=()=>{const d=$('.terms');was=d.open;d.open=true;};onafterprint=()=>{$('.terms').open=was;};
 const HOOK='https://script.google.com/macros/s/AKfycbxNJ595Sb12f0fuDAj5VODjOjcYG7VQ5RYTsCufaZKedjw85b7jSEQh25eo3-evKRWlUQ/exec';
-const go=$('#go'),st=$('#st');let busy=false,ver=0;
+const go=$('#go'),st=$('#st'),done=$('#done');let busy=false;
+$('#done-close').onclick=()=>done.close();done.onclick=e=>{if(e.target===done)done.close();};
 function order(){const c=calc(D,shop,tier,sel),v=id=>$(id).value.trim();
 return ['Remington калькулятор',
 'Магазины: '+(shop==='r'?'1 (Remington)':'2 (Remington + Пневматов)'),
@@ -131,15 +134,15 @@ return ['Remington калькулятор',
 c.ask.length?'Не в сумме, цену уточнить: '+c.ask.join(', '):'',
 v('#nm')?'Имя: '+v('#nm'):'',
 v('#cm')?'Комментарий: '+v('#cm'):''].filter(Boolean).join('\n');}
-function reset(){ver++;if(busy)return;go.disabled=false;go.textContent='Отправить';st.textContent='';st.className='small';}
+function reset(){if(busy)return;go.disabled=false;go.textContent='Отправить';st.textContent='';st.className='small';}
 $('#send').onsubmit=async ev=>{ev.preventDefault();if(busy||go.disabled)return;
 busy=true;go.disabled=true;go.textContent='Отправляю…';st.textContent='';st.className='small';
-const text=order(),sentVer=ver,stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);let ok=false;
+const text=order(),stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);let ok=false;
 try{const res=await fetch(HOOK,{method:'POST',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},
 body:JSON.stringify({kind:'remington',text,nick:$('#nm').value.trim()||'Remington',lang:'ru',page:location.origin+location.pathname,utm:{utm_source:'remington-kalkulyator'}})});
 ok=res.ok&&(await res.json()).ok===true;}catch(e){}
 clearTimeout(timer);busy=false;
-if(ok){go.textContent='Отправлено';st.textContent='Спасибо, заказ получен.';if(sentVer!==ver)reset();return;}
+if(ok){reset();done.showModal();return;}
 go.disabled=false;go.textContent='Отправить';st.className='small warn';st.textContent='Не получилось подтвердить отправку. ';
 const a=document.createElement('a');a.href='https://t.me/dimzonru?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Напишите в Telegram';st.appendChild(a);};
 $('#send').oninput=reset;$('#extra').addEventListener('change',reset);
