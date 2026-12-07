@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Remington: расчёт услуг</title>
+<style>
+:root{--bg:#1c1c1a;--card:#232321;--ink:#f5f3ef;--muted:#9e9b96;--accent:#cfcf40;--warn:#ff9d5c;--line:rgba(245,243,239,.14);--al:rgba(207,207,64,.55);--ab:rgba(207,207,64,.08);--serif:'Playfair Display','Times New Roman',serif;--sans:Inter,'Helvetica Neue',Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:32px 20px 64px}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0}h1,h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:1.05;overflow-wrap:break-word}
+h1{font-size:clamp(28px,5vw,60px);margin-bottom:12px}h2{font-size:clamp(24px,3vw,34px);margin:48px 0 16px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.price b,.opt .pr,.total b,.serif{font-family:var(--serif);font-variant-numeric:lining-nums;color:var(--accent);font-weight:400}
+.sw{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:24px 0 8px}
+.sw button{border:0;background:transparent;color:var(--ink);font:400 15px/1.2 var(--sans);min-height:48px;padding:10px 22px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.hint{margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+.card.rec{border:2px solid var(--accent);background:linear-gradient(var(--ab),var(--ab)),var(--card)}
+.card.sel{box-shadow:0 0 0 3px var(--al)}
+.badge{align-self:flex-start;background:var(--accent);color:var(--bg);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.card h3{font:400 26px/1.1 var(--serif);text-transform:uppercase}
+.price{font-size:13px;color:var(--muted)}.price b{display:block;font-size:32px;line-height:1.2;white-space:nowrap}.price s{white-space:nowrap}
+.lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+ul.dl{list-style:none}ul.dl li{position:relative;padding-left:18px;margin-top:6px;font-size:14px}ul.dl li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--accent)}
+.btn{margin-top:auto;min-height:48px;border-radius:99px;border:1px solid var(--accent);background:transparent;color:var(--ink);font:400 16px var(--sans);cursor:pointer;padding:8px 20px}
+.rec .btn,.sel .btn{background:var(--accent);color:var(--bg)}
+.total{margin-top:22px;border:1px solid var(--al);border-radius:16px;background:var(--card);padding:14px 22px;display:flex;flex-wrap:wrap;gap:8px 36px;align-items:baseline;position:sticky;bottom:8px;z-index:5}
+.total b{font-size:26px;white-space:nowrap}.total .d{display:block;font-size:12px;color:var(--muted)}
+details.all{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:0 18px}
+details.all>summary{cursor:pointer;min-height:60px;display:flex;align-items:center;font-weight:400;font-size:18px}
+fieldset{border:0;min-width:0;margin-bottom:18px}fieldset[hidden],[hidden]{display:none!important}legend{margin-bottom:10px;padding:0}
+.opt{display:flex;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer}
+.opt:has(input:checked){background:var(--ab);border-color:var(--al)}
+.opt input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.opt .tx{flex:1;min-width:0}.opt .tx b{display:block;font-weight:400}.opt .tx span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.opt .pr{font-size:18px;text-align:right;white-space:nowrap}
+.warn{color:var(--warn)}.box{border:1px dashed var(--al);border-radius:16px;padding:20px 22px}.start{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{font-weight:400;color:var(--accent)}td span{display:block;font-size:12px;color:var(--muted)}
+.terms{margin-top:48px}.terms>summary{list-style:none;justify-content:space-between;gap:16px;font:400 clamp(24px,3vw,34px)/1.1 var(--serif);text-transform:uppercase}.terms>summary::-webkit-details-marker{display:none}.terms>summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}.terms[open]>summary::after{transform:rotate(225deg)}.terms>.box{border:0;padding:0 0 18px}
+@media print{.terms::details-content{content-visibility:visible;display:block}.total{position:static}}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.wrap{padding:22px 14px 48px}.opt{flex-wrap:wrap;gap:10px}.opt .tx{flex-basis:calc(100% - 32px)}.opt .pr{width:100%;text-align:left;padding-left:30px}.total{padding:10px 14px;gap:4px 18px}.total>.lbl{width:100%}.total b{font-size:20px}.sw{display:flex}.sw button{flex:1;padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Соберите свой вариант</h1>
+<p class="muted">Запуск, ежемесячная работа и дополнения. Сумма считается сразу.</p>
+<div class="sw" role="group" aria-label="Какие магазины"><button type="button" data-shop="r" aria-pressed="true">Только Remington</button><button type="button" data-shop="rp" aria-pressed="false">Remington + Пневматов</button></div>
+<h2>Запуск: разово, 2 недели</h2>
+<p class="hint muted small">Один для всех тарифов.</p>
+<div class="box" id="launch"></div>
+<h2>Каждый месяц после запуска</h2>
+<div class="cards" id="cards"></div>
+<div class="box scroll" style="margin-top:18px" id="compare"></div>
+<h2>Дополнительно, по желанию</h2>
+<fieldset id="extra"></fieldset>
+<div class="total" aria-live="polite" id="total"></div>
+<details class="all terms"><summary>Условия</summary>
+<div class="box"><ul class="dl">
+<li>Запуск занимает 2 недели: это наша часть, при доступах в первые два дня; правки на сайте делает ваш программист.</li>
+<li>Ежемесячная оплата начинается после запуска.</li>
+<li>Оплата (предложение): запуск 50% вперёд и 50% по готовности, месяц оплачивается в начале месяца.</li>
+<li>Бюджет рекламы и платные сервисы оплачивает заказчик.</li>
+<li>Прохождение модерации рекламы пневматики зависит от Яндекса.</li>
+<li>Эффект статей виден не сразу. Заказы и места в поиске зависят от бюджета.</li>
+<li>Это предварительный расчёт, а не оферта.</li>
+</ul></div>
+</details>
+</div>
+<script>
+const D={"launch":[{"who":"R","n":"Цели и снимок «как было»","g":"Настроенные цели и отправная точка, с которой сравниваем.","p":4000,"old":8000},{"who":"R","n":"Новый адрес везде, кроме сайта","g":"Меняем старый адрес на новый на площадках и в описаниях.","p":6000,"old":0},{"who":"R","n":"Переборка Директа","g":"Разбираем и пересобираем рекламу, ссылки в объявлениях ведут на новый адрес.","p":12000,"old":0},{"who":"R","n":"SEO-аудит и ТЗ программисту","g":"Список, что поправить на сайте, чтобы вас находили в поиске.","p":18000,"old":0},{"who":"R","n":"Карточки товаров: общий шаблон","g":"Смотрим 10–15 типовых карточек и даём общий шаблон.","p":8000,"old":0},{"who":"R","n":"Отзывы: схема и инструкция","g":"Как собирать отзывы и инструкция для настройки в Битриксе.","p":4000,"old":0},{"who":"P","n":"Цели и учёт заказов","g":"Видно, откуда приходят посетители и заказы.","p":6000,"old":0},{"who":"P","n":"SEO-аудит и ТЗ программисту","g":"Список, что поправить на сайте, чтобы вас находили в поиске.","p":18000,"old":0},{"who":"P","n":"Директ с нуля","g":"Настройка рекламы с нуля.","p":18000,"old":0},{"who":"P","n":"Карточки товаров: общий шаблон","g":"Общий шаблон карточки товара.","p":8000,"old":0},{"who":"O","n":"Оформляем и подключаем площадки, где вас будут находить покупатели","g":"","p":12000,"old":0}],"tiers":[{"k":"eco","n":"Эконом","vol":"самое необходимое","price":{"r":35000,"rp":66500}},{"k":"norm","n":"Средний","vol":"стандартный","price":{"r":60000,"rp":108000}},{"k":"max","n":"Максимум","vol":"максимальный","price":{"r":120000,"rp":204000}}],"rows":[{"n":"Реклама в Директе","t":["ведение и тесты","тесты и возврат посетителей","всё из среднего + расширение аудитории"],"u":"Бюджет рекламы отдельно."},{"n":"Статьи для поиска на сайт","t":["базово","больше","активно"],"u":""},{"n":"Переделываем статьи под дополнительные площадки","t":["–","есть","активно"],"u":""},{"n":"Публикуем ваши ролики на согласованных площадках","t":["основные площадки","все площадки","все площадки, разные подписи"],"u":"Съёмка и монтаж не входят."},{"n":"Рассылки покупателям","t":["минимум","стандарт","активно"],"u":""},{"n":"Карты и отзывы","t":["–","есть","активно"],"u":""},{"n":"Упоминания и ссылки","t":["–","базово","активно"],"u":""},{"n":"Отчёт","t":["раз в месяц","2 раза в месяц","2 раза в месяц + план и цели"],"u":""}],"extra":[{"n":"Комментинг","u":"","ask":1,"p":0,"m":0},{"n":"Реклама в ВК","u":"Бюджет рекламы отдельно.","ask":0,"p":16000,"m":10000},{"n":"Реклама в Ozon","u":"Бюджет рекламы отдельно.","ask":0,"p":16000,"m":10000},{"n":"Работа над попаданием в ответы ИИ","u":"","ask":0,"p":15000,"m":5000},{"n":"Возврат брошенных корзин","u":"","ask":0,"p":14500,"m":3500},{"n":"Комплекты товаров","u":"","ask":0,"p":14500,"m":0},{"n":"ИИ-помощник покупателям","u":"Платные сервисы отдельно.","ask":0,"p":51000,"m":9000},{"n":"Бот: вопросы «что купить» в чатах охотников и рыбаков","u":"Сам никому не пишет.","ask":0,"p":29000,"m":5500}]};
+function calc(D,shop,tier,sel){
+ const launch=D.launch.filter(l=>shop==='rp'||l.who!=='P');
+ const ex=D.extra.filter((e,i)=>sel.has(i));
+ const t=D.tiers.find(x=>x.k===tier);
+ const sum=(a,f)=>a.reduce((s,x)=>s+(x[f]||0),0);
+ const lp=sum(launch,'p');
+ return{launch,ex,t,lp,lold:launch.reduce((s,x)=>s+(x.old||x.p),0),once:lp+sum(ex,'p'),month:t.price[shop]+sum(ex,'m'),ask:ex.filter(e=>e.ask).map(e=>e.n)};}
+const $=s=>document.querySelector(s);
+const rub=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽';
+const ASK='цена зависит от способа реализации';
+
+let shop='r',tier='norm';const sel=new Set();
+const price=e=>e.ask?ASK:[e.p?rub(e.p)+' разово':'',e.m?rub(e.m)+'/мес':''].filter(Boolean).join('<br>');
+D.extra.forEach((e,i)=>{const l=document.createElement('label');l.className='opt';
+l.innerHTML='<input type="checkbox"><span class="tx"><b>'+e.n+'</b><span>'+e.u+'</span>'+'</span><span class="pr">'+price(e)+'</span>';
+l.firstChild.onchange=ev=>{ev.target.checked?sel.add(i):sel.delete(i);update();};
+$('#extra').appendChild(l);});
+function update(){
+const c=calc(D,shop,tier,sel),ti=D.tiers.findIndex(t=>t.k===tier);
+document.querySelectorAll('[data-shop]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shop===shop));
+const WHO={R:'Remington',P:'Пневматов',O:'Общее'};
+$('#launch').innerHTML=['R','P','O'].map(w=>{const a=c.launch.filter(l=>l.who===w);if(!a.length)return '';
+return '<p class="lbl" style="margin-top:14px">'+WHO[w]+'</p><div class="scroll"><table>'+a.map(l=>'<tr><td>'+l.n+'<span>'+l.g+'</span>'+'</td><td style="text-align:right;white-space:nowrap">'+(l.old?'<s class="muted">'+rub(l.old)+'</s> ':'')+rub(l.p)+(l.old?'<span>скидка на запуск</span>':'')+'</td></tr>').join('')+'</table></div>';}).join('')
++'<p class="price" style="margin-top:14px">Запуск целиком'+'<b>'+rub(c.lp)+'</b>'+(c.lold>c.lp?'без скидки <s>'+rub(c.lold)+'</s>':'')+'</p>';
+$('#cards').innerHTML=D.tiers.map((t,i)=>{const on=t.k===tier,rec=t.k==='norm';
+return '<div class="card'+(rec?' rec':'')+(on?' sel':'')+'">'+(rec?'<span class="badge">Рекомендуем</span>':'')+'<h3>'+t.n+'</h3><div class="price">в месяц<b>'+rub(t.price[shop])+'</b>объём: '+t.vol+'</div>'
++'<ul class="dl">'+D.rows.filter(r=>r.t[i]!=='–').map(r=>'<li>'+r.n+': '+r.t[i]+'</li>').join('')+'</ul>'
++'<button type="button" class="btn" data-tier="'+t.k+'">'+(on?'Выбрано':'Выбрать')+'</button></div>';}).join('');
+document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{tier=b.dataset.tier;update();});
+$('#compare').innerHTML='<table><tr><th>Направление</th>'+D.tiers.map(t=>'<th>'+t.n+'</th>').join('')+'</tr>'+D.rows.map(r=>'<tr><td>'+r.n+(r.u?'<span>'+r.u+'</span>':'')+'</td>'+r.t.map((x,i)=>'<td>'+(x==='–'?'не входит':x)+'</td>').join('')+'</tr>').join('')+'</table>';
+$('#total').innerHTML='<span class="lbl">'+c.t.n+(c.ex.length?' + допы':'')+'</span><span>Разово <b>'+rub(c.once)+'</b><span class="d">запуск '+rub(c.lp)+(c.once>c.lp?' + допы '+rub(c.once-c.lp):'')+'</span></span><span>В месяц <b>'+rub(c.month)+'</b><span class="d">после запуска</span></span>'+(c.ask.length?'<span class="small warn">'+c.ask.join(', ')+': '+ASK+', в сумму не входит</span>':'');
+
+}
+document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{shop=b.dataset.shop;update();});
+update();
+let was;onbeforeprint=()=>{const d=$('.terms');was=d.open;d.open=true;};onafterprint=()=>{$('.terms').open=was;};
+</script>
+</body>
+</html>
