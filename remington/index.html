@@ -21,15 +21,14 @@ h1{font-size:clamp(28px,5vw,60px);margin-bottom:12px}h2{font-size:clamp(24px,3vw
 .hint{margin-bottom:20px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
-.card.rec{border:2px solid var(--accent);background:linear-gradient(var(--ab),var(--ab)),var(--card)}
-.card.sel{box-shadow:0 0 0 3px var(--al)}
-.badge{align-self:flex-start;background:var(--accent);color:var(--bg);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.card.sel{border-color:var(--accent);background:linear-gradient(var(--ab),var(--ab)),var(--card);box-shadow:0 0 0 3px var(--al)}
+.badge{align-self:flex-start;color:var(--muted);font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
 .card h3{font:400 26px/1.1 var(--serif);text-transform:uppercase}
 .price{font-size:13px;color:var(--muted)}.price b{display:block;font-size:32px;line-height:1.2;white-space:nowrap}.price s{white-space:nowrap}
 .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 ul.dl{list-style:none}ul.dl li{position:relative;padding-left:18px;margin-top:6px;font-size:14px}ul.dl li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--accent)}
 .btn{margin-top:auto;min-height:48px;border-radius:99px;border:1px solid var(--accent);background:transparent;color:var(--ink);font:400 16px var(--sans);cursor:pointer;padding:8px 20px}
-.rec .btn,.sel .btn{background:var(--accent);color:var(--bg)}
+.sel .btn{background:var(--accent);color:var(--bg)}
 .total{margin-top:22px;border:1px solid var(--al);border-radius:16px;background:var(--card);padding:14px 22px;display:flex;flex-wrap:wrap;gap:8px 36px;align-items:baseline;position:sticky;bottom:8px;z-index:5}
 .total b{font-size:26px;white-space:nowrap}.total .d{display:block;font-size:12px;color:var(--muted)}
 details.all{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:0 18px}
@@ -65,7 +64,7 @@ fieldset{border:0;min-width:0;margin-bottom:18px}fieldset[hidden],[hidden]{displ
 <div class="box"><ul class="dl">
 <li>Запуск занимает 2 недели: это наша часть, при доступах в первые два дня; правки на сайте делает ваш программист.</li>
 <li>Ежемесячная оплата начинается после запуска.</li>
-<li>Оплата (предложение): запуск 50% вперёд и 50% по готовности, месяц оплачивается в начале месяца.</li>
+<li>Оплата: запуск 50% вперёд и 50% по готовности, месяц оплачивается в начале месяца.</li>
 <li>Бюджет рекламы и платные сервисы оплачивает заказчик.</li>
 <li>Прохождение модерации рекламы пневматики зависит от Яндекса.</li>
 <li>Эффект статей виден не сразу. Заказы и места в поиске зависят от бюджета.</li>
