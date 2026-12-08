@@ -54,6 +54,7 @@ fieldset{border:0;min-width:0;margin-bottom:18px}fieldset[hidden],[hidden]{displ
 <div class="wrap">
 <h1>Соберите свой вариант</h1>
 <p class="muted">Запуск, ежемесячная работа и дополнения. Сумма считается сразу.</p>
+<div class="sw" role="group" aria-label="Что берём" style="margin-right:12px"><button type="button" data-dir="d" aria-pressed="false">Директ</button><button type="button" data-dir="s" aria-pressed="false">Продвижение без рекламы</button><button type="button" data-dir="b" aria-pressed="true">Вместе</button></div>
 <div class="sw" role="group" aria-label="Какие магазины"><button type="button" data-shop="r" aria-pressed="true">Только Remington</button><button type="button" data-shop="rp" aria-pressed="false">Remington + Пневматов</button></div>
 <h2>Запуск: разово, 2 недели</h2>
 <p class="hint muted small">Один для всех тарифов.</p>
@@ -85,49 +86,55 @@ fieldset{border:0;min-width:0;margin-bottom:18px}fieldset[hidden],[hidden]{displ
 </details>
 </div>
 <script>
-const D={"launch":[{"who":"R","n":"Цели и снимок «как было»","g":"Настроенные цели и отправная точка, с которой сравниваем."},{"who":"R","n":"Новый адрес везде, кроме сайта","g":"Меняем старый адрес на новый на площадках и в описаниях."},{"who":"R","n":"Переборка Директа","g":"Разбираем и пересобираем рекламу, ссылки в объявлениях ведут на новый адрес."},{"who":"R","n":"SEO-аудит и ТЗ программисту","g":"Список, что поправить на сайте, чтобы вас находили в поиске."},{"who":"R","n":"Семантическое ядро (базовое)","g":"Собираем запросы, по которым покупатели ищут ваши товары."},{"who":"R","n":"Карточки товаров: общий шаблон","g":"Смотрим 10–15 типовых карточек и даём общий шаблон."},{"who":"R","n":"Отзывы: схема и инструкция","g":"Как собирать отзывы и инструкция для настройки в Битриксе."},{"who":"P","n":"Цели и учёт заказов","g":"Видно, откуда приходят посетители и заказы."},{"who":"P","n":"SEO-аудит и ТЗ программисту","g":"Список, что поправить на сайте, чтобы вас находили в поиске."},{"who":"P","n":"Семантическое ядро (базовое)","g":"Собираем запросы, по которым покупатели ищут ваши товары."},{"who":"P","n":"Директ с нуля","g":"Настройка рекламы с нуля."},{"who":"P","n":"Карточки товаров: общий шаблон","g":"Общий шаблон карточки товара."},{"who":"O","n":"Оформляем и подключаем площадки, где вас будут находить покупатели","g":""}],"tiers":[{"k":"eco","n":"Эконом","vol":"самое необходимое","price":{"r":35000,"rp":66500}},{"k":"norm","n":"Средний","vol":"стандартный","price":{"r":60000,"rp":108000}},{"k":"max","n":"Максимум","vol":"максимальный","price":{"r":120000,"rp":204000}}],"rows":[{"n":"Реклама в Директе","t":["ведение и тесты","тесты и возврат посетителей","всё из среднего + расширение аудитории"],"u":"Бюджет рекламы отдельно."},{"n":"Статьи для поиска на сайт","t":["базово","больше","активно"],"u":""},{"n":"Переделываем статьи под дополнительные площадки","t":["–","есть","активно"],"u":""},{"n":"Публикуем ваши ролики на согласованных площадках","t":["основные площадки","все площадки","все площадки, разные подписи"],"u":"Съёмка и монтаж не входят."},{"n":"Рассылки покупателям","t":["минимум","стандарт","активно"],"u":""},{"n":"Карты и отзывы","t":["–","есть","активно"],"u":""},{"n":"Упоминания и ссылки","t":["–","базово","активно"],"u":""},{"n":"Отчёт","t":["раз в месяц","2 раза в месяц","2 раза в месяц + план и цели"],"u":""}],"extra":[{"n":"Комментинг","u":"","ask":1,"p":0,"m":0},{"n":"Реклама в ВК","u":"Бюджет рекламы отдельно.","ask":0,"p":16000,"m":10000},{"n":"Реклама в Ozon","u":"Бюджет рекламы отдельно.","ask":0,"p":16000,"m":10000},{"n":"Работа над попаданием в ответы ИИ","u":"","ask":0,"p":15000,"m":5000},{"n":"Возврат брошенных корзин","u":"","ask":0,"p":14500,"m":3500},{"n":"Комплекты товаров","u":"","ask":0,"p":14500,"m":0},{"n":"ИИ-помощник покупателям","u":"Платные сервисы отдельно.","ask":0,"p":51000,"m":9000},{"n":"Бот: вопросы «что купить» в чатах охотников и рыбаков","u":"Сам никому не пишет.","ask":0,"p":29000,"m":5500},{"n":"Продвижение по регионам России","u":"","ask":0,"p":20000,"m":0},{"n":"Посадочные страницы под запросы покупателей","u":"","ask":0,"p":16000,"m":0}],"lsum":{"r":{"p":72000,"old":76000},"rp":{"p":130000,"old":134000}}};
-function calc(D,shop,tier,sel){
- const launch=D.launch.filter(l=>shop==='rp'||l.who!=='P');
+const D={"launch":[{"who":"R","n":"Цели и снимок «как было»","g":"Настроенные цели и отправная точка, с которой сравниваем.","dir":""},{"who":"R","n":"Новый адрес везде, кроме сайта","g":"Меняем старый адрес на новый на площадках и в описаниях.","dir":""},{"who":"R","n":"Переборка Директа","g":"Разбираем и пересобираем рекламу, ссылки в объявлениях ведут на новый адрес.","dir":"d"},{"who":"R","n":"SEO-аудит и ТЗ программисту","g":"Список, что поправить на сайте, чтобы вас находили в поиске.","dir":"s"},{"who":"R","n":"Семантическое ядро (базовое)","g":"Собираем запросы, по которым покупатели ищут ваши товары.","dir":"s"},{"who":"R","n":"Карточки товаров: общий шаблон","g":"Смотрим 10–15 типовых карточек и даём общий шаблон.","dir":"s"},{"who":"R","n":"Отзывы: схема и инструкция","g":"Как собирать отзывы и инструкция для настройки в Битриксе.","dir":"s"},{"who":"P","n":"Цели и учёт заказов","g":"Видно, откуда приходят посетители и заказы.","dir":""},{"who":"P","n":"SEO-аудит и ТЗ программисту","g":"Список, что поправить на сайте, чтобы вас находили в поиске.","dir":"s"},{"who":"P","n":"Семантическое ядро (базовое)","g":"Собираем запросы, по которым покупатели ищут ваши товары.","dir":"s"},{"who":"P","n":"Директ с нуля","g":"Настройка рекламы с нуля.","dir":"d"},{"who":"P","n":"Карточки товаров: общий шаблон","g":"Общий шаблон карточки товара.","dir":"s"},{"who":"O","n":"Оформляем и подключаем площадки, где вас будут находить покупатели","g":"","dir":"s"}],"tiers":[{"k":"eco","n":"Эконом","vol":"самое необходимое","price":{"r":35000,"rp":66500}},{"k":"norm","n":"Средний","vol":"стандартный","price":{"r":60000,"rp":108000}},{"k":"max","n":"Максимум","vol":"максимальный","price":{"r":120000,"rp":204000}}],"rows":[{"n":"Реклама в Директе","t":["ведение и тесты","тесты и возврат посетителей","всё из среднего + расширение аудитории"],"u":"Бюджет рекламы отдельно."},{"n":"Статьи для поиска на сайт","t":["базово","больше","активно"],"u":""},{"n":"Переделываем статьи под дополнительные площадки","t":["–","есть","активно"],"u":""},{"n":"Публикуем ваши ролики на согласованных площадках","t":["основные площадки","все площадки","все площадки, разные подписи"],"u":"Съёмка и монтаж не входят."},{"n":"Рассылки покупателям","t":["минимум","стандарт","активно"],"u":""},{"n":"Карты и отзывы","t":["–","есть","активно"],"u":""},{"n":"Упоминания и ссылки","t":["–","базово","активно"],"u":""},{"n":"Отчёт","t":["раз в месяц","2 раза в месяц","2 раза в месяц + план и цели"],"u":""}],"extra":[{"n":"Комментинг","u":"","ask":1,"p":0,"m":0},{"n":"Реклама в ВК","u":"Бюджет рекламы отдельно.","ask":0,"p":16000,"m":10000},{"n":"Реклама в Ozon","u":"Бюджет рекламы отдельно.","ask":0,"p":16000,"m":10000},{"n":"Работа над попаданием в ответы ИИ","u":"","ask":0,"p":15000,"m":5000},{"n":"Возврат брошенных корзин","u":"","ask":0,"p":14500,"m":3500},{"n":"Комплекты товаров","u":"","ask":0,"p":14500,"m":0},{"n":"ИИ-помощник покупателям","u":"Платные сервисы отдельно.","ask":0,"p":51000,"m":9000},{"n":"Бот: вопросы «что купить» в чатах охотников и рыбаков","u":"Сам никому не пишет.","ask":0,"p":29000,"m":5500},{"n":"Продвижение по регионам России","u":"","ask":0,"p":20000,"m":0},{"n":"Посадочные страницы под запросы покупателей","u":"","ask":0,"p":16000,"m":0}],"dp":{"d":{"eco":{"r":18000,"rp":32000},"norm":{"r":25000,"rp":45000},"max":{"r":35000,"rp":63000}},"s":{"eco":{"r":22000,"rp":40000},"norm":{"r":45000,"rp":80000},"max":{"r":95000,"rp":175000}}},"lsum":{"d":{"r":{"p":22000,"old":26000},"rp":{"p":46000,"old":50000}},"s":{"r":{"p":60000,"old":64000},"rp":{"p":100000,"old":104000}},"b":{"r":{"p":72000,"old":76000},"rp":{"p":130000,"old":134000}}}};
+function calc(D,shop,tier,sel,dir='b'){
+ const launch=D.launch.filter(l=>(shop==='rp'||l.who!=='P')&&(dir==='b'||!l.dir||l.dir===dir));
  const ex=D.extra.filter((e,i)=>sel.has(i));
  const t=D.tiers.find(x=>x.k===tier);
  const sum=(a,f)=>a.reduce((s,x)=>s+(x[f]||0),0);
- const lp=D.lsum?D.lsum[shop].p:sum(launch,'p');
- return{launch,ex,t,lp,lold:D.lsum?D.lsum[shop].old:launch.reduce((s,x)=>s+(x.old||x.p),0),once:lp+sum(ex,'p'),month:t.price[shop]+sum(ex,'m'),ask:ex.filter(e=>e.ask).map(e=>e.n)};}
+ const lp=D.lsum?D.lsum[dir][shop].p:sum(launch,'p');
+ return{launch,ex,t,lp,lold:D.lsum?D.lsum[dir][shop].old:launch.reduce((s,x)=>s+(x.old||x.p),0),once:lp+sum(ex,'p'),month:(dir==='b'?t.price[shop]:D.dp[dir][t.k][shop])+sum(ex,'m'),ask:ex.filter(e=>e.ask).map(e=>e.n)};}
 const $=s=>document.querySelector(s);
 const rub=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽';
 const ASK='цена зависит от способа реализации';
 
-let shop='r',tier='norm';const sel=new Set();
+let shop='r',tier='norm',dir='b';const sel=new Set();
+const DN={d:'Директ',s:'Продвижение без рекламы',b:'Вместе'};
+const rows=()=>D.rows.filter(r=>dir==='b'||(dir==='d'?/Директ|Отчёт/.test(r.n):!/Директ/.test(r.n)));
+const mp=t=>dir==='b'?t.price[shop]:D.dp[dir][t.k][shop];
 const price=e=>e.ask?ASK:[e.p?rub(e.p)+' разово':'',e.m?rub(e.m)+'/мес':''].filter(Boolean).join('<br>');
 D.extra.forEach((e,i)=>{const l=document.createElement('label');l.className='opt';
 l.innerHTML='<input type="checkbox"><span class="tx"><b>'+e.n+'</b><span>'+e.u+'</span>'+'</span><span class="pr">'+price(e)+'</span>';
 l.firstChild.onchange=ev=>{ev.target.checked?sel.add(i):sel.delete(i);update();};
 $('#extra').appendChild(l);});
 function update(){
-const c=calc(D,shop,tier,sel),ti=D.tiers.findIndex(t=>t.k===tier);
+document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===dir));
+const c=calc(D,shop,tier,sel,dir),ti=D.tiers.findIndex(t=>t.k===tier);
 document.querySelectorAll('[data-shop]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shop===shop));
 const WHO={R:'Remington',P:'Пневматов',O:'Общее'};
 $('#launch').innerHTML=['R','P','O'].map(w=>{const a=c.launch.filter(l=>l.who===w);if(!a.length)return '';
 return '<p class="lbl" style="margin-top:14px">'+WHO[w]+'</p><div class="scroll"><table>'+a.map(l=>'<tr><td>'+l.n+'<span>'+l.g+'</span>'+'</td>'+(D.lsum?'':'<td style="text-align:right;white-space:nowrap">'+(l.old?'<s class="muted">'+rub(l.old)+'</s> ':'')+rub(l.p)+(l.old?'<span>скидка на запуск</span>':'')+'</td>')+'</tr>').join('')+'</table></div>';}).join('')
 +'<p class="price" style="margin-top:14px">Запуск целиком'+'<b>'+rub(c.lp)+'</b>'+(c.lold>c.lp?'без скидки <s>'+rub(c.lold)+'</s>':'')+'</p>';
 $('#cards').innerHTML=D.tiers.map((t,i)=>{const on=t.k===tier,rec=t.k==='norm';
-return '<div class="card'+(rec?' rec':'')+(on?' sel':'')+'">'+(rec?'<span class="badge">Рекомендуем</span>':'')+'<h3>'+t.n+'</h3><div class="price">в месяц<b>'+rub(t.price[shop])+'</b>объём: '+t.vol+'</div>'
-+'<ul class="dl">'+D.rows.filter(r=>r.t[i]!=='–').map(r=>'<li>'+r.n+': '+r.t[i]+'</li>').join('')+'</ul>'
+return '<div class="card'+(rec?' rec':'')+(on?' sel':'')+'">'+(rec?'<span class="badge">Рекомендуем</span>':'')+'<h3>'+t.n+'</h3><div class="price">в месяц<b>'+rub(mp(t))+'</b>объём: '+t.vol+'</div>'
++'<ul class="dl">'+rows().filter(r=>r.t[i]!=='–').map(r=>'<li>'+r.n+': '+r.t[i]+'</li>').join('')+'</ul>'
 +'<button type="button" class="btn" data-tier="'+t.k+'">'+(on?'Выбрано':'Выбрать')+'</button></div>';}).join('');
 document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{tier=b.dataset.tier;update();});
-$('#compare').innerHTML='<table><tr><th>Направление</th>'+D.tiers.map(t=>'<th>'+t.n+'</th>').join('')+'</tr>'+D.rows.map(r=>'<tr><td>'+r.n+(r.u?'<span>'+r.u+'</span>':'')+'</td>'+r.t.map((x,i)=>'<td>'+(x==='–'?'не входит':x)+'</td>').join('')+'</tr>').join('')+'</table>';
+$('#compare').innerHTML='<table><tr><th>Направление</th>'+D.tiers.map(t=>'<th>'+t.n+'</th>').join('')+'</tr>'+rows().map(r=>'<tr><td>'+r.n+(r.u?'<span>'+r.u+'</span>':'')+'</td>'+r.t.map((x,i)=>'<td>'+(x==='–'?'не входит':x)+'</td>').join('')+'</tr>').join('')+'</table>';
 $('#total').innerHTML='<span class="lbl">'+c.t.n+(c.ex.length?' + допы':'')+'</span><span>Разово <b>'+rub(c.once)+'</b><span class="d">запуск '+rub(c.lp)+(c.once>c.lp?' + допы '+rub(c.once-c.lp):'')+'</span></span><span>В месяц <b>'+rub(c.month)+'</b><span class="d">после запуска</span></span>'+(c.ask.length?'<span class="small warn">'+c.ask.join(', ')+': '+ASK+', в сумму не входит</span>':'');
 
 }
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{shop=b.dataset.shop;update();});
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{dir=b.dataset.dir;update();});
 update();
 let was;onbeforeprint=()=>{const d=$('.terms');was=d.open;d.open=true;};onafterprint=()=>{$('.terms').open=was;};
 const HOOK='https://script.google.com/macros/s/AKfycbxNJ595Sb12f0fuDAj5VODjOjcYG7VQ5RYTsCufaZKedjw85b7jSEQh25eo3-evKRWlUQ/exec';
 const go=$('#go'),st=$('#st'),done=$('#done');let busy=false;
 $('#done-close').onclick=()=>done.close();done.onclick=e=>{if(e.target===done)done.close();};
-function order(){const c=calc(D,shop,tier,sel),v=id=>$(id).value.trim();
+function order(){const c=calc(D,shop,tier,sel,dir),v=id=>$(id).value.trim();
 return ['Remington калькулятор',
 'Магазины: '+(shop==='r'?'1 (Remington)':'2 (Remington + Пневматов)'),
+D.dp?'Что берём: '+DN[dir]:'',
 'Тариф: '+c.t.n,
 'Допы: '+(c.ex.map(e=>e.n).join(', ')||'нет'),
 'Разово: '+rub(c.once),
@@ -147,7 +154,7 @@ if(ok){reset();done.showModal();return;}
 go.disabled=false;go.textContent='Отправить';st.className='small warn';st.textContent='Не получилось подтвердить отправку. ';
 const a=document.createElement('a');a.href='https://t.me/dimzonru?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Напишите в Telegram';st.appendChild(a);};
 $('#send').oninput=reset;$('#extra').addEventListener('change',reset);
-document.addEventListener('click',e=>{if(e.target.closest('[data-shop],[data-tier]'))reset();},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-shop],[data-tier],[data-dir]'))reset();},true);
 </script>
 </body>
 </html>

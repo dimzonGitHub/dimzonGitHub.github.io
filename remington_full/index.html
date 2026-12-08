@@ -92,8 +92,8 @@ function calc(D,shop,tier,sel,dir='b'){
  const ex=D.extra.filter((e,i)=>sel.has(i));
  const t=D.tiers.find(x=>x.k===tier);
  const sum=(a,f)=>a.reduce((s,x)=>s+(x[f]||0),0);
- const lp=D.lsum?D.lsum[shop].p:sum(launch,'p');
- return{launch,ex,t,lp,lold:D.lsum?D.lsum[shop].old:launch.reduce((s,x)=>s+(x.old||x.p),0),once:lp+sum(ex,'p'),month:(dir==='b'?t.price[shop]:D.dp[dir][t.k][shop])+sum(ex,'m'),ask:ex.filter(e=>e.ask).map(e=>e.n)};}
+ const lp=D.lsum?D.lsum[dir][shop].p:sum(launch,'p');
+ return{launch,ex,t,lp,lold:D.lsum?D.lsum[dir][shop].old:launch.reduce((s,x)=>s+(x.old||x.p),0),once:lp+sum(ex,'p'),month:(dir==='b'?t.price[shop]:D.dp[dir][t.k][shop])+sum(ex,'m'),ask:ex.filter(e=>e.ask).map(e=>e.n)};}
 const $=s=>document.querySelector(s);
 const rub=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽';
 const ASK='цена зависит от способа реализации';
