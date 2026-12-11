@@ -186,6 +186,9 @@ details p{padding:0 22px 20px;color:var(--muted);font-size:15px}
 
 footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 footer .privacy{margin-top:8px}
+footer .docs{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+footer .docs a{color:inherit;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+footer .docs a:hover{color:var(--accent)}
 
 .pay{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 20px}
 .pay li{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border:1px solid var(--acc-line);border-radius:999px;background:var(--acc-bg);font-size:14px}
@@ -372,7 +375,7 @@ section.hero{margin-top:0;padding-top:28px}
 </div></section>
 </main>
 
-<footer><div class="wrap">Dimzon · <span data-i18n="foot"></span><p class="privacy" data-i18n="foot_privacy"></p></div></footer>
+<footer><div class="wrap">Dimzon · <span data-i18n="foot"></span><p class="privacy" data-i18n="foot_privacy"></p><p class="docs"><a href="/politika/" data-i18n="foot_doc_privacy"></a><a href="/consent/" data-i18n="foot_doc_consent"></a><a href="/offer/" data-i18n="foot_doc_offer"></a></p></div></footer>
 
 <a class="float" id="float" href="#total"><span data-i18n="c_month"></span><b id="f-sum"></b></a>
 
@@ -492,7 +495,10 @@ ru: {
     ["Работаете по договору?","Да, могу заключить с вами договор как физическое лицо. В нём пропишем, что я делаю, сколько это стоит, сроки и как прекратить работу. Месячные услуги можно остановить в любой момент со следующего месяца.","contract"]
   ],
   foot:"Видео и трафик для бизнеса",
-  foot_privacy:"Сайт использует Яндекс Метрику и cookie и записывает действия на странице, чтобы улучшать сайт."
+  foot_privacy:"Сайт использует Яндекс Метрику и cookie и записывает действия на странице, чтобы улучшать сайт.",
+  foot_doc_privacy:"Политика конфиденциальности",
+  foot_doc_consent:"Согласие на обработку данных",
+  foot_doc_offer:"Договор оферты"
 },
 en: {
   nav_seo:"Yandex Direct & SEO",
@@ -575,7 +581,10 @@ en: {
     ["Do you work under a contract?","Yes, I can sign a contract with you as a private individual. It sets out what I do, the price, the timing and how to end the work. Monthly services can be stopped at any time from the next month.","contract"]
   ],
   foot:"Video and traffic for business",
-  foot_privacy:"This site uses Yandex Metrica and cookies and records on-page activity to improve the site."
+  foot_privacy:"This site uses Yandex Metrica and cookies and records on-page activity to improve the site.",
+  foot_doc_privacy:"Privacy policy",
+  foot_doc_consent:"Data processing consent",
+  foot_doc_offer:"Public offer"
 }
 };
 
