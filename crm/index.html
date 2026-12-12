@@ -125,6 +125,9 @@ html.modal-open{overflow:hidden}
 
 footer{margin-top:112px;padding:32px 0 56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 footer .privacy{margin-top:8px}
+footer .more{margin-bottom:14px;font-size:14px}
+footer .more a{display:inline-block;margin:2px 14px 2px 0;color:var(--muted)}
+footer .more a:hover{color:var(--accent)}
 
 @media(max-width:860px){
   .wrap{padding:0 18px}
@@ -266,7 +269,7 @@ footer .privacy{margin-top:8px}
 </div></section>
 </main>
 
-<footer><div class="wrap">Dimzon · <span data-i18n="foot"></span><p class="privacy" data-i18n="foot_privacy"></p></div></footer>
+<footer><div class="wrap"><nav class="more" aria-label="Other services" data-i18n-html="more"></nav>Dimzon · <span data-i18n="foot"></span><p class="privacy" data-i18n="foot_privacy"></p></div></footer>
 
 <div class="modal" id="done" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="done-text">
@@ -330,6 +333,7 @@ ru: {
   fail_msg: "Здравствуйте. Заявка со страницы CRM не отправилась.",
   done: "Заявка получена. Отвечу в ближайшее время.", done_close: "Хорошо",
   ph_nick: "как к вам обращаться", ph_contact: "Telegram, почта или телефон", ph_about: "пару предложений",
+  more: '<span>Другие услуги:</span> <a href="/reposter/ru/">Reposter</a><a href="/sites/">Сайты</a><a href="/bots/">Telegram-боты</a><a href="/automation/">Автоматизация</a><a href="/seo_direct/">Директ и SEO</a>',
   foot: "Видео и трафик для бизнеса",
   foot_privacy: "Сайт использует Яндекс Метрику и cookie и записывает действия на странице, чтобы улучшать сайт."
 },
@@ -378,6 +382,7 @@ en: {
   fail_msg: "Hello. The request from the CRM page didn’t send.",
   done: "Request received. I’ll reply soon.", done_close: "OK",
   ph_nick: "what to call you", ph_contact: "Telegram, email, or phone", ph_about: "a couple of lines",
+  more: '<span>Other services:</span> <a href="/reposter/en/">Reposter</a><a href="/en/sites/">Websites</a><a href="/en/bots/">Telegram bots</a><a href="/en/automation/">Automation</a><a href="/en/seo_direct/">Direct and SEO</a>',
   foot: "Video and traffic for business",
   foot_privacy: "This site uses Yandex Metrica and cookies and records on-page activity to improve the site."
 }
@@ -430,6 +435,7 @@ function render() {
   $("#fail-link").href = tgLink(t.fail_msg);
   if (busy) $("#lead-submit").textContent = t.f_sending;
   $(".nav").setAttribute("aria-label", lang === "ru" ? "Разделы" : "Sections");
+  $("footer .more").setAttribute("aria-label", lang === "ru" ? "Другие услуги" : "Other services");
 }
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
