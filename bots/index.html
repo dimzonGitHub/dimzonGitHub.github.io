@@ -240,7 +240,8 @@ if (metrikaOn) {
     window.ym(CONFIG.metrikaId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
   } catch (e) {}
 }
-function goal(name){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name); } catch(e){} }
+function goal(name, params){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name,params); } catch(e){} }
+if (!window.__ymTgClick) { window.__ymTgClick = 1; document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="t.me/dimzonru"]'); if (a) goal("click_telegram", { page: location.pathname }); }); }
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 $$(".faq-item").forEach(function(item){
   var q = item.querySelector(".faq-q");

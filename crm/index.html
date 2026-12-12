@@ -400,11 +400,12 @@ if (metrikaOn) {
     window.ym(Number(CONFIG.metrikaId), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   } catch (e) {}
 }
-function goal(name) {
+function goal(name, params) {
   try {
-    if (metrikaOn && typeof window.ym === "function") window.ym(Number(CONFIG.metrikaId), "reachGoal", name);
+    if (metrikaOn && typeof window.ym === "function") window.ym(Number(CONFIG.metrikaId), "reachGoal", name, params);
   } catch (e) {}
 }
+if (!window.__ymTgClick) { window.__ymTgClick = 1; document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="t.me/dimzonru"]'); if (a) goal("click_telegram", { page: location.pathname }); }); }
 const $ = (s, r = document) => r.querySelector(s);
 let lang = "ru";
 let busy = false;
@@ -539,6 +540,7 @@ $("#lead-form").addEventListener("submit", async e => {
   if (!ok) { $("#lead-fail").hidden = false; return; }
   e.target.reset();
   goal("crm_lead_sent");
+  goal("form_success", { form: "crm" });
   openDone();
 });
 

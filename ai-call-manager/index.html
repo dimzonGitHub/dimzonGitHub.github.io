@@ -306,9 +306,10 @@ var form=document.getElementById("order-form");
 var msg=document.getElementById("order-msg");
 var send=document.getElementById("order-send");
 var last=null;
-function goal(name){
-try{if(typeof window.ym==="function")window.ym(114701590,"reachGoal",name)}catch(e){}
+function goal(name,params){
+try{if(typeof window.ym==="function")window.ym(114701590,"reachGoal",name,params)}catch(e){}
 }
+if (!window.__ymTgClick) { window.__ymTgClick = 1; document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="t.me/dimzonru"]'); if (a) goal("click_telegram", { page: location.pathname }); }); }
 function say(text,kind){msg.hidden=false;msg.className="form-msg "+kind;msg.textContent=text}
 function clearHints(){
 Array.prototype.forEach.call(form.querySelectorAll(".hint"),function(n){n.parentNode.removeChild(n)});
@@ -352,7 +353,7 @@ var abort=new AbortController();
 var timer=setTimeout(function(){abort.abort()},30000);
 fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,signal:abort.signal})
 .then(function(res){if(!res.ok)throw new Error("status");return res.json()})
-.then(function(data){if(!data||data.ok!==true)throw new Error("answer");goal("form_success");say("Заявка отправлена. Я отвечу вам.","ok");form.reset()})
+.then(function(data){if(!data||data.ok!==true)throw new Error("answer");goal("form_success",{form:"ai_call_manager"});say("Заявка отправлена. Я отвечу вам.","ok");form.reset()})
 .catch(function(){say("Не получилось отправить. Попробуйте ещё раз.","err")})
 .finally(function(){clearTimeout(timer);send.disabled=false});
 });

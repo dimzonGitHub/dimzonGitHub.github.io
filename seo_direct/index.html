@@ -744,9 +744,9 @@ footer .priv{font-size:13px}
       okMsg = document.getElementById("cb-ok"), failMsg = document.getElementById("cb-fail"),
       errPhone = document.getElementById("cb-err-phone"), errAgree = document.getElementById("cb-err-agree");
 
-  function goal(name) {
+  function goal(name, params) {
     try {
-      if (CB.metrikaHost.split(",").indexOf(location.hostname.toLowerCase()) !== -1 && typeof window.ym === "function") window.ym(CB.metrikaId, "reachGoal", name);
+      if (CB.metrikaHost.split(",").indexOf(location.hostname.toLowerCase()) !== -1 && typeof window.ym === "function") window.ym(CB.metrikaId, "reachGoal", name, params);
     } catch (e) {}
   }
 
@@ -854,7 +854,7 @@ footer .priv{font-size:13px}
     busy = true; btn.disabled = true; var label = btn.textContent; btn.textContent = "Отправляю…";
     var ok = await sendLeadConfirmed(leadBody(text, contact));
     busy = false; btn.disabled = false; btn.textContent = label;
-    if (ok) { showOk(); goal("callback_request"); form.reset(); prev = ""; }
+    if (ok) { showOk(); goal("callback_request"); goal("form_success", { form: "callback" }); form.reset(); prev = ""; }
     else showFail();
   });
 })();
@@ -905,7 +905,8 @@ if (metrikaOn) {
     window.ym(CONFIG.metrikaId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
   } catch (e) {}
 }
-function goal(name){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name); } catch(e){} }
+function goal(name, params){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name,params); } catch(e){} }
+if (!window.__ymTgClick) { window.__ymTgClick = 1; document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="t.me/dimzonru"]'); if (a) goal("click_telegram", { page: location.pathname }); }); }
 document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("[data-cta]");
   if (a) goal("telegram_click");
