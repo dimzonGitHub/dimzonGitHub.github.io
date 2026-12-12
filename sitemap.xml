@@ -24,10 +24,54 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/reposter/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/reposter/ru/"/>
   </url>
-  <url><loc>https://dimzon.ru/seo_direct/</loc></url>
-  <url><loc>https://dimzon.ru/sites/</loc></url>
-  <url><loc>https://dimzon.ru/bots/</loc></url>
-  <url><loc>https://dimzon.ru/automation/</loc></url>
+  <url>
+    <loc>https://dimzon.ru/seo_direct/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/seo_direct/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/seo_direct/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/seo_direct/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/en/seo_direct/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/seo_direct/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/seo_direct/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/seo_direct/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/sites/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/sites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/sites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/sites/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/en/sites/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/sites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/sites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/sites/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/bots/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/bots/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/bots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/bots/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/en/bots/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/bots/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/bots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/bots/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/automation/"/>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/en/automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/automation/"/>
+  </url>
   <url><loc>https://dimzon.ru/consent/</loc></url>
   <url><loc>https://dimzon.ru/offer/</loc></url>
   <url><loc>https://dimzon.ru/politika/</loc></url>
