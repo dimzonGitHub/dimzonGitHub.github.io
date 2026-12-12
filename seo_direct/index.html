@@ -170,6 +170,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .tab.active{background:var(--ink);color:#1c1c1a}
 .tab:not(.active):hover{color:var(--ink)}
 .tab-pane[hidden]{display:none}
+a[hidden]{display:none!important}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .price-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;transition:.25s}
 .alt .price-card{background:var(--bg)}
@@ -384,6 +385,7 @@ footer .priv{font-size:13px}
     <p class="hero-sub">Я, Дмитрий, 18 лет в профессии. Настраиваю и веду <b>контекстную рекламу в <span class="ya">Яндекс.</span>Директе</b> и занимаюсь <b>SEO-продвижением сайта</b>. Всё делаю сам: без менеджеров, тикетов и посредников между вами и исполнителем.</p>
     <div class="hero-cta">
       <a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Консультация в Telegram</a>
+      <a class="btn line" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%B0%20%D0%B8%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B7%D0%B0%2024%20%D1%87%D0%B0%D1%81%D0%B0." target="_blank" rel="noopener" data-cta>Бесплатный экспресс-аудит Директа и сайта за 24 часа</a>
       <a class="btn line" href="#pricing">Смотреть тарифы</a>
       <a class="ghost" href="#together">Директ и SEO вместе →</a>
     </div>
@@ -711,8 +713,8 @@ footer .priv{font-size:13px}
           <p class="cb-err" id="cb-err-agree" role="alert"></p>
         </div>
         <button class="cb-btn" id="cb-submit" type="submit">Перезвоните мне</button>
-        <p class="cb-msg ok" id="cb-ok" role="status" hidden>Спасибо, перезвоню в&nbsp;ближайшее время</p>
-        <p class="cb-msg fail" id="cb-fail" role="alert" hidden>Не получилось отправить, напишите в&nbsp;Telegram <a href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>@dimzonru</a></p>
+        <p class="cb-msg ok" id="cb-ok" role="status" aria-live="polite" hidden></p>
+        <p class="cb-msg fail" id="cb-fail" role="alert" hidden></p>
       </form>
     </div>
   </div>
@@ -820,22 +822,32 @@ footer .priv{font-size:13px}
     return JSON.stringify({ kind: "callback", text: text, nick: "", contact: contact, lang: "ru", page: location.href, referrer: firstTouch.referrer, utm: firstTouch.utm });
   }
 
+  // тексты сообщений живут только в JS: в разметке контейнеры пустые
+  function showOk() { okMsg.textContent = "Спасибо, перезвоню в\u00a0ближайшее время"; okMsg.hidden = false; }
+  function showFail() {
+    failMsg.textContent = "Не получилось отправить, напишите в\u00a0Telegram ";
+    var a = document.createElement("a");
+    a.href = "https://t.me/dimzonru"; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("data-cta", ""); a.textContent = "@dimzonru";
+    failMsg.appendChild(a); failMsg.hidden = false;
+  }
+  function hideMsgs() { okMsg.hidden = true; failMsg.hidden = true; okMsg.textContent = ""; failMsg.textContent = ""; }
+
   var busy = false;
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (busy) return;
-    okMsg.hidden = true; failMsg.hidden = true;
+    hideMsgs();
     var a = validatePhone(), b = validateAgree();
     if (!a) { phone.focus(); return; }
     if (!b) { agree.focus(); return; }
-    if (hp.value) { okMsg.hidden = false; form.reset(); prev = ""; return; }  // бот: молча «успех», без отправки
+    if (hp.value) { showOk(); form.reset(); prev = ""; return; }  // бот: молча «успех», без отправки
     var contact = format(digitsOf(phone.value));
     var text = "Обратный звонок · страница: " + location.pathname + " · телефон: " + contact;
     busy = true; btn.disabled = true; var label = btn.textContent; btn.textContent = "Отправляю…";
     var ok = await sendLeadConfirmed(leadBody(text, contact));
     busy = false; btn.disabled = false; btn.textContent = label;
-    if (ok) { okMsg.hidden = false; goal("callback_request"); form.reset(); prev = ""; }
-    else failMsg.hidden = false;
+    if (ok) { showOk(); goal("callback_request"); form.reset(); prev = ""; }
+    else showFail();
   });
 })();
 </script>
@@ -848,6 +860,8 @@ footer .priv{font-size:13px}
       <h2>Обсудим ваш проект?</h2>
       <p>Посмотрю нишу, спрос и текущие кампании и честно скажу, что имеет смысл делать: Директ, SEO или связку. Без шаблонных предложений.</p>
       <a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Написать в Telegram</a>
+      <p style="margin:18px auto 0"><a class="btn line" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%B0%20%D0%B8%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B7%D0%B0%2024%20%D1%87%D0%B0%D1%81%D0%B0." target="_blank" rel="noopener" data-cta>Бесплатный экспресс-аудит Директа и сайта за 24 часа</a></p>
+      <p style="margin:22px auto 0;font-size:15px">Смежное: <a href="/bots/">Telegram-боты для приёма заявок</a> · <a href="/sites/">создание сайтов под рекламу</a> · <a href="/automation/">AI и автоматизация</a></p>
     </div>
   </div>
 </section>
@@ -1248,7 +1262,7 @@ function renderCases(){
   var list = CASES.filter(function(c){ return c.active && c.niche && c.title; }).slice(0, 12);
   var sec = $("#cases"), feat = $("#caseFeat"), rest = $("#caseRest");
   if (!sec || !feat || !rest) return;
-  if (!list.length) { sec.hidden = true; return; }
+  if (!list.length) { sec.hidden = true; $$('a[href="#cases"]').forEach(function(l){ l.hidden = true; }); return; }  // кейсов нет: ссылки на раздел скрыты
   list.forEach(function(c, idx){
     var card = mk("article", "case");
     card.setAttribute("data-reveal", ""); card.setAttribute("data-d", String(idx % 3 + 1));
