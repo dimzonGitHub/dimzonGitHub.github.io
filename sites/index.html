@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что нужно от меня, чтобы начать?","acceptedAnswer":{"@type":"Answer","text":"Коротко описать услугу и для кого она, прислать ссылку на текущий сайт или профиль, если они есть, и материалы: логотип, фото, тексты. Чего не хватает, подскажу."}},{"@type":"Question","name":"Сколько стоит сайт?","acceptedAnswer":{"@type":"Answer","text":"Ориентир: от $300 за одностраничник или небольшой сайт. Точную сумму называю после разбора и фиксирую в ТЗ."}},{"@type":"Question","name":"Как строится оплата?","acceptedAnswer":{"@type":"Answer","text":"50% до старта, 50% после сдачи, либо по согласованному ТЗ."}},{"@type":"Question","name":"Можно ли потом подключить рекламу и SEO?","acceptedAnswer":{"@type":"Answer","text":"Да. Сайт собирается с учётом рекламы и поиска, а Директ и SEO я могу вести отдельно или связкой."}}]}</script>
 <style>
 :root{
   --bg:#1c1c1a;--card:#232321;--card2:#2a2a27;--ink:#f5f3ef;--muted:#9e9b96;--accent:#cfcf40;
@@ -107,8 +108,38 @@ footer a:hover{color:var(--accent)}
 footer .priv{font-size:13px}
 .hero h1{margin-bottom:22px}
 .others{display:flex;flex-wrap:wrap;gap:10px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.syn-grid.g3{grid-template-columns:repeat(3,1fr)}
+.price-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;transition:.25s}
+.alt .price-card{background:var(--bg)}
+.price-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.price-card[data-cat=a]{--c:var(--accent)}.price-card[data-cat=b]{--c:var(--seo)}.price-card[data-cat=c]{--c:var(--syn)}
+.price-card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.pc-tag{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pc-name{margin:10px 0 8px}
+.pc-desc{color:var(--muted);font-size:15px}
+.pc-price{margin:16px 0 16px;font:800 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;color:var(--c)}
+.pc-feat{margin-bottom:22px;flex:1}
+.pc-feat li{position:relative;padding:7px 0 7px 24px;font-size:15px;border-top:1px solid var(--line)}
+.pc-feat li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border:solid var(--pos);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.pc-foot .btn{width:100%}
+.pc-note{margin-top:22px;color:var(--muted);font-size:15px;max-width:800px}
+.pc-note b{color:var(--ink)}
+.sec-cta{margin-top:30px}
+.faq-list{max-width:860px}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(207,207,64,.45)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 24px;font:700 17px/1.4 var(--body);min-height:60px}
+.faq-q::after{content:"+";font:400 28px/1 var(--mono);color:var(--accent);transition:transform .25s;flex:none}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-h{font:inherit}
+.faq-a p{padding:0 24px 22px;color:var(--muted);font-size:16px}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}.step::after{display:none}.hnav{display:none}}
 @media(max-width:760px){.section{padding:64px 0}.syn-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:48px 0 56px}.hero-cta .btn{width:100%}.wrap{padding:0 18px}}
+@media(max-width:980px){.price-grid,.syn-grid.g3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
@@ -146,18 +177,43 @@ footer .priv{font-size:13px}
   </div>
 </section>
 
+<section class="section" id="tasks">
+  <div class="wrap">
+    <h2>Какие задачи решает сайт</h2>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Лендинг под Яндекс.Директ</h3><p>Отдельная страница под рекламное предложение: заголовок и блоки отвечают на запрос, из которого человек пришёл, и ведут к одной заявке.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Сайт под SEO</h3><p>Структура с отдельными страницами под услуги и запросы, чистая вёрстка и быстрая загрузка, чтобы сайт можно было продвигать в поиске.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Визитка вместо «страницы в соцсетях»</h3><p>Одностраничник с услугами, ценой, контактами и кнопкой в Telegram или формой: вам есть куда отправить клиента.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>Понятно, что работает</h3><p>Метрика и цели настроены с первого дня, поэтому видно, откуда приходят заявки и какая страница их даёт.</p></div></div>
+  </div>
+</section>
+
+<section class="section alt" id="scenarios">
+  <div class="wrap">
+    <h2>Как это выглядит на практике</h2>
+    <p class="lead">Три типовых ситуации. Это не кейсы с цифрами, а то, с какими задачами обычно приходят.</p>
+    <div class="syn-grid g3"><div class="syn-card"><div class="syn-num">01</div><h3>Запускаете Директ, а сайта под него нет</h3><p>Реклама ведёт на общий сайт, где нужную услугу ещё надо найти. Делаем лендинг под конкретное предложение и запускаем рекламу уже на него.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Сайт есть, но заявок нет</h3><p>Смотрим структуру, первый экран, форму и цели в Метрике. Дальше решаем: доработать то, что есть, или собрать страницу заново.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Нужен сайт с прицелом на поиск</h3><p>Закладываем структуру страниц под услуги и запросы, чтобы позже подключить SEO без переделки сайта.</p></div></div>
+    <div class="sec-cta"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Разобрать мою ситуацию</a></div>
+  </div>
+</section>
+
 <section class="section" id="how">
   <div class="wrap">
     <h2>Как работаем</h2>
-    <div class="steps"><div class="step"><div class="wk">Шаг 1</div><h3>Разбор</h3><p>Смотрим вашу услугу, аудиторию и то, что должна делать страница.</p></div><div class="step"><div class="wk">Шаг 2</div><h3>Структура</h3><p>Согласуем структуру и тексты до того, как начнётся сборка.</p></div><div class="step"><div class="wk">Шаг 3</div><h3>Разработка</h3><p>Анна Балахонцева делает сайт, а я веду проект, слежу за результатом и сроками.</p></div><div class="step"><div class="wk">Шаг 4</div><h3>Запуск</h3><p>Подключаем Метрику и цели, при необходимости запускаем рекламу.</p></div></div>
+    <div class="steps"><div class="step"><div class="wk">Шаг 1</div><h3>Разбор и ТЗ</h3><p>Смотрим услугу, аудиторию и цель страницы. Фиксируем задачу в согласованном ТЗ: что делаем, в каком объёме, к какому сроку.</p></div><div class="step"><div class="wk">Шаг 2</div><h3>Структура и тексты</h3><p>Согласуем структуру страниц и тексты до начала сборки, чтобы не переделывать готовое.</p></div><div class="step"><div class="wk">Шаг 3</div><h3>Сборка</h3><p>Анна Балахонцева делает сайт, а я веду проект и слежу за сроками. Промежуточный результат показываем на согласование.</p></div><div class="step"><div class="wk">Шаг 4</div><h3>Запуск и сдача</h3><p>Подключаем Метрику и цели, проверяем сайт на телефоне и компьютере, сдаём. При необходимости запускаем рекламу.</p></div></div>
+    <p class="pc-note"><b>Оплата:</b> 50% до старта, 50% после сдачи, либо по согласованному ТЗ.</p>
   </div>
 </section>
 
 <section class="section alt" id="price">
   <div class="wrap">
-    <h2>Сколько это стоит</h2>
-    <p class="lead">Ориентир: от $300 за одностраничник или небольшой сайт. Точную сумму называю после разбора задачи.</p>
-    
+    <h2>Форматы и стоимость</h2>
+    <p class="lead">Ориентир: от $300 за одностраничник или небольшой сайт. Остальное считаю по задаче и называю после разбора.</p>
+    <div class="price-grid"><article class="price-card" data-cat="a"><span class="pc-tag">Формат</span><h3 class="pc-name">Одностраничник</h3><p class="pc-desc">Лендинг под одну услугу или рекламное предложение.</p><div class="pc-price">от $300 (ориентир)</div><ul class="pc-feat"><li>Структура под одну заявку</li><li>Адаптивная вёрстка</li><li>Метрика и цели</li><li>Подключение формы или кнопки в Telegram</li></ul><div class="pc-foot"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Обсудить задачу</a></div></article><article class="price-card" data-cat="b"><span class="pc-tag">Формат</span><h3 class="pc-name">Небольшой сайт</h3><p class="pc-desc">Несколько страниц: услуги, о компании, контакты.</p><div class="pc-price">по согласованному ТЗ</div><ul class="pc-feat"><li>Структура под услуги и запросы</li><li>Базовая SEO-разметка страниц</li><li>Метрика и цели</li><li>Объём страниц фиксируем в ТЗ</li></ul><div class="pc-foot"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Обсудить задачу</a></div></article><article class="price-card" data-cat="c"><span class="pc-tag">Формат</span><h3 class="pc-name">Доработка существующего</h3><p class="pc-desc">Правки и новые страницы на уже работающем сайте.</p><div class="pc-price">по согласованному ТЗ</div><ul class="pc-feat"><li>Разбор текущего сайта</li><li>Исправление слабых мест</li><li>Отдельная страница под рекламу</li><li>Объём работ фиксируем в ТЗ</li></ul><div class="pc-foot"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Обсудить задачу</a></div></article></div>
+    <p class="pc-note"><b>Оплата:</b> 50% до старта, 50% после сдачи, либо по согласованному ТЗ. Реклама и продвижение оплачиваются отдельно, см. <a href="/seo_direct/">Директ и SEO</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <div class="faq-list"><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a0" id="faq-q0">Что нужно от меня, чтобы начать?</button></h3><div class="faq-a" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p>Коротко описать услугу и для кого она, прислать ссылку на текущий сайт или профиль, если они есть, и материалы: логотип, фото, тексты. Чего не хватает, подскажу.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Сколько стоит сайт?</button></h3><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ориентир: от $300 за одностраничник или небольшой сайт. Точную сумму называю после разбора и фиксирую в ТЗ.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Как строится оплата?</button></h3><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>50% до старта, 50% после сдачи, либо по согласованному ТЗ.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Можно ли потом подключить рекламу и SEO?</button></h3><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Да. Сайт собирается с учётом рекламы и поиска, а Директ и SEO я могу вести отдельно или связкой.</p></div></div></div></div>
   </div>
 </section>
 
@@ -167,7 +223,7 @@ footer .priv{font-size:13px}
       <div class="blob b1"></div><div class="blob b2"></div>
       <h2>Бесплатный экспресс-разбор за 24 часа</h2>
       <p>Напишите в Telegram ссылку на сайт, рекламу или профиль и коротко, что хотите получить. В течение 24 часов пришлю разбор: что мешает получать заявки и что исправить в первую очередь.</p>
-      <a class="btn" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%2024%20%D1%87%D0%B0%D1%81%D0%B0." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Получить разбор в Telegram</a>
+      <a class="btn" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%2024%20%D1%87%D0%B0%D1%81%D0%B0." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Бесплатный экспресс-разбор задачи</a>
     </div>
   </div>
 </section>
@@ -203,6 +259,17 @@ function goal(name){ try { if (metrikaOn && typeof window.ym==="function") windo
 document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("[data-cta]");
   if (a) goal("telegram_click");
+});
+
+/* аккордеон FAQ */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q = item.querySelector(".faq-q");
+  q.addEventListener("click", function(){
+    var open = !item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(o){ if (o !== item) { o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded","false"); } });
+    item.classList.toggle("open", open);
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+  });
 });
 </script>
 </body>

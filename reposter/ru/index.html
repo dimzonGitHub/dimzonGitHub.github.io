@@ -260,7 +260,7 @@ section.hero{margin-top:0;padding-top:28px}
   <div class="hero-row">
     <div>
       <p class="lead">Беру на себя публикацию, монтаж и недельный отчёт. Раскладываю ваш ролик по 6 площадкам, показываю статистику.</p>
-      <p class="cta"><a class="btn" href="#audit">Бесплатный аудит профиля</a></p>
+      <p class="cta"><a class="btn" href="#audit" data-goal="hero_audit">Бесплатный аудит профиля</a></p>
       <p class="note">Можно по договору. Ответ в течение дня.</p>
     </div>
     <img class="me" src="/dimzon.png" width="640" height="640" alt="Дмитрий, Dimzon">
@@ -736,7 +736,7 @@ if ("IntersectionObserver" in window) {
 }
 
 /* ---- цели Метрики (делегирование) ---- */
-const CLICK_GOALS = [[".hero .cta a", "hero_audit_click"], ["#copy", "calc_copy"], ["#rev-btn", "first_clients_click"]];
+const CLICK_GOALS = [["[data-goal=hero_audit]", "hero_audit_click"], ["#copy", "calc_copy"], ["#rev-btn", "first_clients_click"]];
 document.addEventListener("click", e => {
   const el = e.target instanceof Element ? e.target : null;
   if (!el) return;

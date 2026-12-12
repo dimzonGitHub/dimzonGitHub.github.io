@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <title>Автоматизированный менеджер заказов</title>
 <script>(function(){var h=location.hostname.toLowerCase();if(["dimzon.ru","www.dimzon.ru","dimzongithub.github.io"].indexOf(h)===-1)return;try{(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<e.scripts.length;j++){if(e.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ym(114701590,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})}catch(e){}})()</script>
 <script>(function(){var d=document.documentElement;if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.className+=" js"})()</script>
@@ -261,7 +261,7 @@ section{padding:40px 0 36px}
 <label>Телефон или мессенджер<input type="text" name="contact" maxlength="120" autocomplete="tel" class="ym-disable-keys ym-hide-content" required></label>
 <label>Чем занимается компания<textarea name="business" maxlength="400" class="ym-disable-keys ym-hide-content" required></textarea></label>
 <label>Комментарий, необязательно<textarea name="comment" maxlength="800" class="ym-disable-keys ym-hide-content"></textarea></label>
-<input class="hp ym-disable-keys" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="hp ym-disable-keys" type="text" id="hp_f7" name="hp_f7" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
 <label class="check"><input type="checkbox" name="consent" required><span>Согласен на <a href="politika.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
 <p class="form-msg" id="order-msg" role="status" hidden></p>
 <button type="submit" class="btn" id="order-send">Отправить</button>
@@ -344,7 +344,7 @@ if(contact.length<5){mark(form.elements.contact,"Укажите телефон �
 if(business.length<3){mark(form.elements.business,"Коротко напишите, чем занимается компания");ok=false}
 if(!form.elements.consent.checked){mark(form.elements.consent,"Нужно согласие на обработку данных");ok=false}
 if(!ok){say("Заполните обязательные поля.","err");return}
-if(form.elements.website.value){say("Заявка отправлена. Я отвечу вам.","ok");form.reset();return}
+if(form.elements.hp_f7.value){say("Не получилось отправить. Напишите мне: dimzontv@gmail.com","err");return}
 var text="ИИ-менеджер приёма заказов\nЧем занимается: "+business+(comment?"\nКомментарий: "+comment:"");
 var body=JSON.stringify({kind:"manager",text:text,nick:name,contact:contact,lang:"ru",page:location.href,referrer:document.referrer||"",utm:utm()});
 send.disabled=true;

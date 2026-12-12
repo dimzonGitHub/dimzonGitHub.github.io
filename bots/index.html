@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Сколько стоит Telegram-бот?", "acceptedAnswer": {"@type": "Answer", "text": "Ориентир для простого бота: от $150. Бот с интеграциями (сайт, таблица, CRM) оценивается по согласованному ТЗ, чтобы вы заранее знали итоговую сумму."}}, {"@type": "Question", "name": "Как проходит оплата?", "acceptedAnswer": {"@type": "Answer", "text": "50% до старта, 50% после сдачи, либо по согласованному ТЗ. Условия фиксируем до начала работы."}}, {"@type": "Question", "name": "Можно ли связать бота с CRM или таблицей?", "acceptedAnswer": {"@type": "Answer", "text": "Да, заявки можно передавать в CRM, таблицу или почту. Какой вариант подходит вам, определяем на этапе ТЗ."}}, {"@type": "Question", "name": "С чего начать?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите в Telegram, чем занимаетесь и какую задачу хотите закрыть ботом. Я сделаю бесплатный экспресс-разбор и подскажу, какой формат подойдёт."}}]}</script>
 <style>
 :root{
   --bg:#1c1c1a;--card:#232321;--card2:#2a2a27;--ink:#f5f3ef;--muted:#9e9b96;--accent:#cfcf40;
@@ -106,9 +107,23 @@ footer a{color:var(--ink);text-decoration:none}
 footer a:hover{color:var(--accent)}
 footer .priv{font-size:13px}
 .hero h1{margin-bottom:22px}
+.faq-list{max-width:860px}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(207,207,64,.45)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 24px;font:700 17px/1.4 var(--body);min-height:60px}
+.faq-q::after{content:"+";font:400 28px/1 var(--mono);color:var(--accent);transition:transform .25s;flex:none}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-h{font:inherit}
+.faq-a p{padding:0 24px 22px;color:var(--muted);font-size:16px}
+.pay{max-width:760px;color:var(--muted);margin-top:28px}
+.pay b{color:var(--ink)}
+
 .others{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}.step::after{display:none}.hnav{display:none}}
-@media(max-width:760px){.section{padding:64px 0}.syn-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:48px 0 56px}.hero-cta .btn{width:100%}.wrap{padding:0 18px}}
+@media(max-width:760px){.section{padding:64px 0}.syn-grid{grid-template-columns:1fr}.faq-q{padding:16px 18px}.faq-a p{padding:0 18px 18px}.steps{grid-template-columns:1fr}.hero{padding:48px 0 56px}.hero-cta .btn{width:100%}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
@@ -141,23 +156,45 @@ footer .priv{font-size:13px}
 
 <section class="section alt" id="what">
   <div class="wrap">
-    <h2>Что умеет бот</h2>
-    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Приём заявок</h3><p>Клиент оставляет заявку в Telegram, а вы получаете её в чат или в удобное для вас место.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Ответы на типовые вопросы</h3><p>Бот отвечает на повторяющиеся вопросы, а вам остаются сложные разговоры.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Связка с сайтом и рекламой</h3><p>Бот подключается к сайту и рекламе, чтобы заявки не терялись по дороге.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>ИИ-менеджер</h3><p>Для живых диалогов можно подключить ИИ-менеджера: см. раздел «AI и автоматизация».</p></div></div>
+    <h2>Какие задачи решает бот</h2>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Заявки не теряются</h3><p>Клиент пишет в Telegram, бот задаёт нужные вопросы по порядку и присылает вам готовую заявку одним сообщением. Без «а что вы хотели?» и переписки ради контактов.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Типовые вопросы не отнимают время</h3><p>Цена, график, адрес, как оформить: бот отвечает сам. Вам остаются разговоры, где нужен человек.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Вы знаете, что что-то пришло</h3><p>Уведомления о новых заявках, оплатах или записях приходят вам или команде в чат сразу, а не при следующей проверке почты.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>Данные попадают куда нужно</h3><p>Заявки можно передавать в CRM, таблицу или почту, чтобы не переносить их руками.</p></div></div>
   </div>
 </section>
 
-<section class="section" id="how">
+<section class="section" id="cases">
   <div class="wrap">
-    <h2>Как работаем</h2>
-    <div class="steps"><div class="step"><div class="wk">Шаг 1</div><h3>Задача</h3><p>Обсуждаем, что бот должен делать и где собираются ваши клиенты.</p></div><div class="step"><div class="wk">Шаг 2</div><h3>Сценарий</h3><p>Согласуем сценарий диалога и тексты ответов.</p></div><div class="step"><div class="wk">Шаг 3</div><h3>Сборка</h3><p>Делаю бота и подключаю его к заявкам.</p></div><div class="step"><div class="wk">Шаг 4</div><h3>Запуск</h3><p>Проверяем вместе, запускаем и дорабатываем по первым диалогам.</p></div></div>
+    <h2>Практические сценарии</h2>
+    <p class="lead">Три типовые схемы. Конкретный сценарий собираю под ваш бизнес, это отправная точка для разговора.</p>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Бот для приёма заявок</h3><p>Человек приходит с сайта или из рекламы по ссылке на бота. Бот спрашивает имя, задачу и удобный способ связи, затем присылает вам заявку и подтверждает клиенту, что она принята.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Бот-уведомления</h3><p>Событие на сайте или в системе (новая заявка, оплата, запись) превращается в сообщение в Telegram вам или команде. Можно добавить кнопки: «взял в работу», «перезвонить».</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Связка с CRM</h3><p>Бот собирает данные клиента и создаёт карточку в вашей CRM или строку в таблице. Менеджер видит заявку в привычном месте, а не пересылает её руками. Какие CRM подходят, уточняю на разборе.</p></div></div>
   </div>
 </section>
 
-<section class="section alt" id="price">
+<section class="section alt" id="how">
   <div class="wrap">
-    <h2>Сколько это стоит</h2>
-    <p class="lead">Ориентир: от $150 за Telegram-бота. Точную сумму называю после разбора задачи.</p>
-    
+    <h2>Этапы работы</h2>
+    <div class="steps"><div class="step"><div class="wk">Этап 1</div><h3>Задача и ТЗ</h3><p>Разбираем, что бот должен делать, откуда приходят клиенты и куда отправлять заявки. Фиксируем это в коротком ТЗ.</p></div><div class="step"><div class="wk">Этап 2</div><h3>Сценарий</h3><p>Согласуем диалог: вопросы, кнопки, тексты ответов. Вносите правки до начала сборки.</p></div><div class="step"><div class="wk">Этап 3</div><h3>Сборка и подключение</h3><p>Делаю бота и подключаю его к вашему чату, сайту, таблице или CRM.</p></div><div class="step"><div class="wk">Этап 4</div><h3>Тест и запуск</h3><p>Проверяем вместе на реальных сценариях, запускаем и дорабатываем по первым диалогам.</p></div></div>
+  </div>
+</section>
+
+<section class="section" id="price">
+  <div class="wrap">
+    <h2>Форматы и стоимость</h2>
+    <p class="lead">Ориентир: от $150 за простого Telegram-бота. Итоговая сумма и сроки фиксируются в согласованном ТЗ до начала работы.</p>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Простой бот</h3><p>Приём заявок и ответы на типовые вопросы. Ориентир: от $150.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Бот с интеграцией</h3><p>Связка с сайтом, таблицей или CRM, уведомления команде. Стоимость: по согласованному ТЗ.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Бот с ИИ-менеджером</h3><p>Живые диалоги с клиентами. Подробности и ориентиры: в разделе «<a href="/automation/">AI и автоматизация</a>».</p></div></div>
+    <p class="pay"><b>Оплата:</b> 50% до старта, 50% после сдачи, либо по согласованному ТЗ.</p>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Частые вопросы</span>
+    <h2>О Telegram-ботах</h2>
+    <div class="faq-list">
+      <div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a0" id="faq-q0">Сколько стоит Telegram-бот?</button></h3><div class="faq-a" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p>Ориентир для простого бота: от $150. Бот с интеграциями (сайт, таблица, CRM) оценивается по согласованному ТЗ, чтобы вы заранее знали итоговую сумму.</p></div></div></div>
+      <div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Как проходит оплата?</button></h3><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>50% до старта, 50% после сдачи, либо по согласованному ТЗ. Условия фиксируем до начала работы.</p></div></div></div>
+      <div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Можно ли связать бота с CRM или таблицей?</button></h3><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Да, заявки можно передавать в CRM, таблицу или почту. Какой вариант подходит вам, определяем на этапе ТЗ.</p></div></div></div>
+      <div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">С чего начать?</button></h3><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Напишите в Telegram, чем занимаетесь и какую задачу хотите закрыть ботом. Я сделаю бесплатный экспресс-разбор и подскажу, какой формат подойдёт.</p></div></div></div>
+    </div>
   </div>
 </section>
 
@@ -165,9 +202,9 @@ footer .priv{font-size:13px}
   <div class="wrap">
     <div class="cta-box">
       <div class="blob b1"></div><div class="blob b2"></div>
-      <h2>Бесплатный экспресс-разбор за 24 часа</h2>
-      <p>Напишите в Telegram ссылку на сайт, рекламу или профиль и коротко, что хотите получить. В течение 24 часов пришлю разбор: что мешает получать заявки и что исправить в первую очередь.</p>
-      <a class="btn" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%2024%20%D1%87%D0%B0%D1%81%D0%B0." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Получить разбор в Telegram</a>
+      <h2>Бесплатный экспресс-разбор задачи</h2>
+      <p>Напишите в Telegram, что хотите поручить боту, и пришлите ссылку на сайт или рекламу, если есть. Разберу задачу и подскажу, какой формат бота подойдёт.</p>
+      <a class="btn" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BF%D0%BE%20Telegram-%D0%B1%D0%BE%D1%82%D1%83." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Получить разбор в Telegram</a>
     </div>
   </div>
 </section>
@@ -200,6 +237,16 @@ if (metrikaOn) {
   } catch (e) {}
 }
 function goal(name){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name); } catch(e){} }
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+$$(".faq-item").forEach(function(item){
+  var q = item.querySelector(".faq-q");
+  q.addEventListener("click", function(){
+    var open = !item.classList.contains("open");
+    $$(".faq-item.open").forEach(function(o){ if (o !== item) { o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded","false"); } });
+    item.classList.toggle("open", open);
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
 document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("[data-cta]");
   if (a) goal("telegram_click");

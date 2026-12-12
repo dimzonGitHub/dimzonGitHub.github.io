@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что нужно, чтобы начать?","acceptedAnswer":{"@type":"Answer","text":"Напишите в Telegram, какая рутина отнимает время, и приложите примеры: ссылки, скриншоты, типичные вопросы клиентов. Остальное уточню сам и предложу решение или честно скажу, что автоматизация не нужна."}},{"@type":"Question","name":"Сколько это стоит?","acceptedAnswer":{"@type":"Answer","text":"Ориентир: ИИ-менеджер от $150 разово + $30 в месяц, автоответ по кодовому слову $30 в месяц. Парсинг, сбор заказов и обработка заявок считаются по согласованному ТЗ после разбора задачи."}},{"@type":"Question","name":"Как проходит оплата?","acceptedAnswer":{"@type":"Answer","text":"50% до старта, 50% после сдачи, либо по согласованному ТЗ. Что именно входит в работу и в какие сроки, фиксируем до первой оплаты."}},{"@type":"Question","name":"Можно ли собирать данные откуда угодно?","acceptedAnswer":{"@type":"Answer","text":"Нет. Работаю с открытыми данными и с учётом правил площадок. Обход блокировок и защиты, а также сбор закрытых персональных данных я не делаю."}}]}</script>
 <style>
 :root{
   --bg:#1c1c1a;--card:#232321;--card2:#2a2a27;--ink:#f5f3ef;--muted:#9e9b96;--accent:#cfcf40;
@@ -111,6 +112,21 @@ footer .priv{font-size:13px}
 @media(max-width:760px){.section{padding:64px 0}.syn-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:48px 0 56px}.hero-cta .btn{width:100%}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* faq */
+.faq-list{max-width:860px}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(207,207,64,.45)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 24px;font:700 17px/1.4 var(--body);min-height:60px}
+.faq-q::after{content:"+";font:400 28px/1 var(--mono);color:var(--accent);transition:transform .25s;flex:none}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-h{font:inherit}
+.faq-a p{padding:0 24px 22px;color:var(--muted);font-size:16px}
+.note{color:var(--muted);font-size:15px;max-width:760px;margin-top:24px}
+.note b{color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -141,23 +157,40 @@ footer .priv{font-size:13px}
 
 <section class="section alt" id="what">
   <div class="wrap">
-    <h2>Что можно автоматизировать</h2>
-    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>ИИ-менеджер в Telegram</h3><p>Отвечает клиентам на типовые вопросы.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Архив контента</h3><p>Все ваши материалы лежат по топикам, и их легко найти.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Автоответ по кодовому слову</h3><p>Человек пишет слово в комментарии и получает ваше сообщение в личку. Настраивается с учётом правил площадок.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>Под вашу задачу</h3><p>Если рутина другая, расскажите в Telegram: честно отвечу, можно ли её автоматизировать.</p></div></div>
+    <h2>Какие задачи решает</h2>
+    <p class="lead">Автоматизация нужна там, где человек делает одно и то же по кругу: ищет, копирует, отвечает на одинаковые вопросы. Это можно передать скрипту или ИИ, а людей оставить для решений.</p>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Парсинг и сбор данных</h3><p>Собираю публичные данные с сайтов и бирж в таблицу или чат: вместо ручного просмотра вы получаете готовый список. Только открытые данные и с учётом правил площадок.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>ИИ-менеджер в Telegram</h3><p>Отвечает клиентам на типовые вопросы по вашим материалам и передаёт вам тех, кто готов к разговору.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Обработка заявок</h3><p>Заявки с сайта, из бота и из соцсетей попадают в одно место, получают первый ответ и не теряются.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>Автоответ по кодовому слову</h3><p>Человек пишет слово в комментарии и получает ваше сообщение в личку. Настраивается с учётом правил площадок.</p></div><div class="syn-card"><div class="syn-num">05</div><h3>Архив материалов</h3><p>Тексты, ролики и файлы лежат по топикам, и их легко найти. Меньше времени на поиск, больше на работу.</p></div><div class="syn-card"><div class="syn-num">06</div><h3>Под вашу задачу</h3><p>Если рутина другая, расскажите в Telegram: честно отвечу, можно ли её автоматизировать и стоит ли.</p></div></div>
   </div>
 </section>
 
-<section class="section" id="how">
+<section class="section" id="scenarios">
+  <div class="wrap">
+    <h2>Практические сценарии</h2>
+    <p class="lead">Примеры того, как это устроено. Это типовые схемы, а не отчёты о клиентах: конкретный результат зависит от вашей ниши, площадок и данных.</p>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>Парсинг и ИИ для лидогенерации</h3><p>Скрипт собирает из открытых источников компании или объявления по вашим критериям, ИИ отсеивает неподходящих и готовит черновик первого сообщения. Вы читаете короткий список и сами решаете, кому писать.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Сбор заказов с бирж</h3><p>Скрипт следит за выбранными разделами бирж и раз в сутки складывает новые заказы в таблицу. Пример из практики: собственный сборщик заказов Kwork. Обход блокировок площадок не делаю.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Обработка заявок</h3><p>Новая заявка приходит вам в Telegram с данными клиента и сутью запроса, клиент сразу получает подтверждение. Типовые вопросы закрывает ИИ-менеджер, сложные уходят к вам.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>ИИ-менеджер на ваших материалах</h3><p>Загружаем описание услуг, цены и ответы на частые вопросы. Бот отвечает в Telegram по ним, а если не знает ответа, честно говорит об этом и зовёт вас.</p></div></div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
   <div class="wrap">
     <h2>Как работаем</h2>
-    <div class="steps"><div class="step"><div class="wk">Шаг 1</div><h3>Задача</h3><p>Выясняем, какая рутина отнимает у вас больше всего времени.</p></div><div class="step"><div class="wk">Шаг 2</div><h3>Решение</h3><p>Предлагаю, что и чем автоматизировать, и честно говорю, что не стоит.</p></div><div class="step"><div class="wk">Шаг 3</div><h3>Настройка</h3><p>Подключаю и настраиваю решение под ваши аккаунты.</p></div><div class="step"><div class="wk">Шаг 4</div><h3>Проверка</h3><p>Смотрим, как работает на реальных обращениях, и дорабатываем.</p></div></div>
+    <div class="steps"><div class="step"><div class="wk">Шаг 1</div><h3>Задача и ТЗ</h3><p>Выясняем, какая рутина отнимает время, и фиксируем в коротком ТЗ: что делаем, что получите, что не входит.</p></div><div class="step"><div class="wk">Шаг 2</div><h3>Предоплата и настройка</h3><p>После согласования ТЗ и первой оплаты подключаю и настраиваю решение под ваши аккаунты и данные.</p></div><div class="step"><div class="wk">Шаг 3</div><h3>Проверка на реальных данных</h3><p>Запускаем на настоящих обращениях или данных, смотрим ошибки и дорабатываем.</p></div><div class="step"><div class="wk">Шаг 4</div><h3>Сдача и поддержка</h3><p>Передаю доступы и короткую инструкцию. Если есть ежемесячная часть, поддерживаю работу решения.</p></div></div>
   </div>
 </section>
 
-<section class="section alt" id="price">
+<section class="section" id="price">
   <div class="wrap">
-    <h2>Сколько это стоит</h2>
-    <p class="lead">Ориентир: ИИ-менеджер в Telegram от $150 разово + $30 в месяц, автоответ по кодовому слову $30 в месяц. Точную сумму называю после разбора.</p>
-    
+    <h2>Форматы и оплата</h2>
+    <p class="lead">Ориентиры по двум готовым решениям ниже. Всё остальное считаю по согласованному ТЗ после короткого разбора задачи.</p>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>ИИ-менеджер в Telegram</h3><p>От $150 разово + $30 в месяц.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>Автоответ по кодовому слову</h3><p>$30 в месяц.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>Парсинг, сбор заказов, обработка заявок</h3><p>По согласованному ТЗ: стоимость зависит от источников, объёма и интеграций.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>Своя задача</h3><p>По согласованному ТЗ. Если автоматизировать не стоит, скажу об этом до оплаты.</p></div></div>
+    <p class="note"><b>Оплата:</b> 50% до старта, 50% после сдачи, либо по согласованному ТЗ. Договор можно заключить как с физическим лицом.</p>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <div class="faq-list"><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a0" id="faq-q0">Что нужно, чтобы начать?</button></h3><div class="faq-a" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p>Напишите в Telegram, какая рутина отнимает время, и приложите примеры: ссылки, скриншоты, типичные вопросы клиентов. Остальное уточню сам и предложу решение или честно скажу, что автоматизация не нужна.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Сколько это стоит?</button></h3><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ориентир: ИИ-менеджер от $150 разово + $30 в месяц, автоответ по кодовому слову $30 в месяц. Парсинг, сбор заказов и обработка заявок считаются по согласованному ТЗ после разбора задачи.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Как проходит оплата?</button></h3><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>50% до старта, 50% после сдачи, либо по согласованному ТЗ. Что именно входит в работу и в какие сроки, фиксируем до первой оплаты.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Можно ли собирать данные откуда угодно?</button></h3><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Нет. Работаю с открытыми данными и с учётом правил площадок. Обход блокировок и защиты, а также сбор закрытых персональных данных я не делаю.</p></div></div></div></div>
   </div>
 </section>
 
@@ -165,9 +198,9 @@ footer .priv{font-size:13px}
   <div class="wrap">
     <div class="cta-box">
       <div class="blob b1"></div><div class="blob b2"></div>
-      <h2>Бесплатный экспресс-разбор за 24 часа</h2>
-      <p>Напишите в Telegram ссылку на сайт, рекламу или профиль и коротко, что хотите получить. В течение 24 часов пришлю разбор: что мешает получать заявки и что исправить в первую очередь.</p>
-      <a class="btn" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%2024%20%D1%87%D0%B0%D1%81%D0%B0." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Получить разбор в Telegram</a>
+      <h2>Бесплатный экспресс-разбор задачи</h2>
+      <p>Напишите в Telegram, какую рутину хотите убрать, и приложите пример. В течение 24 часов отвечу, что можно автоматизировать, как и в какой формат это уложится.</p>
+      <a class="btn" href="https://t.me/dimzonru?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BF%D0%BE%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Бесплатный экспресс-разбор задачи</a>
     </div>
   </div>
 </section>
@@ -203,6 +236,16 @@ function goal(name){ try { if (metrikaOn && typeof window.ym==="function") windo
 document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("[data-cta]");
   if (a) goal("telegram_click");
+});
+/* аккордеон FAQ */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q = item.querySelector(".faq-q");
+  q.addEventListener("click", function(){
+    var open = !item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(o){ if (o !== item) { o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded","false"); } });
+    item.classList.toggle("open", open);
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+  });
 });
 </script>
 </body>

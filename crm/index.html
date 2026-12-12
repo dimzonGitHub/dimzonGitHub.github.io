@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Dimzon — CRM</title>
 <meta name="description" content="Простая CRM: заявки в одном списке, у каждой статус и следующий шаг.">
 <meta property="og:type" content="website">
@@ -257,7 +258,7 @@ footer .privacy{margin-top:8px}
       <input type="text" id="contact" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
       <label class="f" for="about" data-i18n="f_about"></label>
       <textarea id="about" class="ym-disable-keys ym-hide-content" autocomplete="off" maxlength="2000"></textarea>
-      <input type="text" id="website" class="ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="text" id="hp_f7" class="ym-disable-keys" name="hp_f7" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button type="submit" class="btn" id="lead-submit" data-i18n="f_btn"></button>
       <p class="send-fail" id="lead-fail" hidden><span data-i18n="fail"></span><br><a id="fail-link" href="https://t.me/dimzonru">Telegram</a></p>
     </form>
@@ -517,7 +518,8 @@ function setBusy(on) {
 }
 $("#lead-form").addEventListener("submit", async e => {
   e.preventDefault();
-  if (busy || $("#website").value) return;
+  if (busy) return;
+  if ($("#hp_f7").value) { $("#lead-fail").hidden = false; return; }
   const contact = $("#contact").value.trim();
   if (!contact) {
     $("#contact").value = "";

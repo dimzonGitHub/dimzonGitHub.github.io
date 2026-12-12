@@ -361,7 +361,7 @@ const lang = "ru";   // язык задан адресом страницы (/ =
 document.querySelectorAll(".hmob a").forEach(a => a.addEventListener("click", () => { a.closest("details").open = false; }));
 
 /* ---- цели Метрики (делегирование) ---- */
-const CLICK_GOALS = [[".hero .cta a", "hero_audit_click"]];
+const CLICK_GOALS = [["[data-goal=hero_audit]", "hero_audit_click"]];
 document.addEventListener("click", e => {
   const el = e.target instanceof Element ? e.target : null;
   if (!el) return;

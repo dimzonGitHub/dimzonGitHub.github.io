@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you need from me to start?","acceptedAnswer":{"@type":"Answer","text":"A short description of the service and who it is for, a link to your current site or profile if you have one, and materials: logo, photos, copy. I will tell you what is missing."}},{"@type":"Question","name":"How much does a website cost?","acceptedAnswer":{"@type":"Answer","text":"Guideline: from $300 for a one-page site or a small website. I name the exact amount after the review and fix it in the brief."}},{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"50% before start, 50% after delivery, or as agreed in the brief."}},{"@type":"Question","name":"Can ads and SEO be added later?","acceptedAnswer":{"@type":"Answer","text":"Yes. The site is built with ads and search in mind, and I can run Direct and SEO separately or together."}}]}</script>
 <style>
 :root{
   --bg:#1c1c1a;--card:#232321;--card2:#2a2a27;--ink:#f5f3ef;--muted:#9e9b96;--accent:#cfcf40;
@@ -107,8 +108,38 @@ footer a:hover{color:var(--accent)}
 footer .priv{font-size:13px}
 .hero h1{margin-bottom:22px}
 .others{display:flex;flex-wrap:wrap;gap:10px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.syn-grid.g3{grid-template-columns:repeat(3,1fr)}
+.price-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;transition:.25s}
+.alt .price-card{background:var(--bg)}
+.price-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.price-card[data-cat=a]{--c:var(--accent)}.price-card[data-cat=b]{--c:var(--seo)}.price-card[data-cat=c]{--c:var(--syn)}
+.price-card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.pc-tag{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pc-name{margin:10px 0 8px}
+.pc-desc{color:var(--muted);font-size:15px}
+.pc-price{margin:16px 0 16px;font:800 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;color:var(--c)}
+.pc-feat{margin-bottom:22px;flex:1}
+.pc-feat li{position:relative;padding:7px 0 7px 24px;font-size:15px;border-top:1px solid var(--line)}
+.pc-feat li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border:solid var(--pos);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.pc-foot .btn{width:100%}
+.pc-note{margin-top:22px;color:var(--muted);font-size:15px;max-width:800px}
+.pc-note b{color:var(--ink)}
+.sec-cta{margin-top:30px}
+.faq-list{max-width:860px}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(207,207,64,.45)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;padding:20px 24px;font:700 17px/1.4 var(--body);min-height:60px}
+.faq-q::after{content:"+";font:400 28px/1 var(--mono);color:var(--accent);transition:transform .25s;flex:none}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-h{font:inherit}
+.faq-a p{padding:0 24px 22px;color:var(--muted);font-size:16px}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}.step::after{display:none}.hnav{display:none}}
 @media(max-width:760px){.section{padding:64px 0}.syn-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:48px 0 56px}.hero-cta .btn{width:100%}.wrap{padding:0 18px}}
+@media(max-width:980px){.price-grid,.syn-grid.g3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
@@ -146,17 +177,43 @@ footer .priv{font-size:13px}
   </div>
 </section>
 
+<section class="section" id="tasks">
+  <div class="wrap">
+    <h2>What problems a website solves</h2>
+    <div class="syn-grid"><div class="syn-card"><div class="syn-num">01</div><h3>A landing page for Yandex Direct</h3><p>A separate page for one ad offer: the headline and blocks answer the query the visitor came from and lead to a single request.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>A website built for SEO</h3><p>Separate pages for services and queries, clean markup and fast loading, so the site can be promoted in search.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>A business card site instead of a social profile</h3><p>A one-pager with services, price, contacts and a Telegram button or a form: you have somewhere to send the client.</p></div><div class="syn-card"><div class="syn-num">04</div><h3>You can see what works</h3><p>Metrica and goals are set up from day one, so you can see where requests come from and which page brings them.</p></div></div>
+  </div>
+</section>
+
+<section class="section alt" id="scenarios">
+  <div class="wrap">
+    <h2>What it looks like in practice</h2>
+    <p class="lead">Three typical situations. These are not case studies with numbers, just the tasks people usually come with.</p>
+    <div class="syn-grid g3"><div class="syn-card"><div class="syn-num">01</div><h3>You are launching Direct but have no site for it</h3><p>Ads lead to a general site where the right service still has to be found. We build a landing page for one offer and run ads straight to it.</p></div><div class="syn-card"><div class="syn-num">02</div><h3>You have a site but no leads</h3><p>We look at the structure, the first screen, the form and the goals in Metrica. Then we decide: improve what exists or rebuild the page.</p></div><div class="syn-card"><div class="syn-num">03</div><h3>You need a site with search in mind</h3><p>We lay out pages for services and queries, so SEO can be added later without redoing the site.</p></div></div>
+    <div class="sec-cta"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Review my situation</a></div>
+  </div>
+</section>
+
 <section class="section" id="how">
   <div class="wrap">
     <h2>How we work</h2>
-    <div class="steps"><div class="step"><div class="wk">Step 1</div><h3>Review</h3><p>We look at your service, your audience and what the page has to do.</p></div><div class="step"><div class="wk">Step 2</div><h3>Structure</h3><p>We agree the structure and copy before the build starts.</p></div><div class="step"><div class="wk">Step 3</div><h3>Development</h3><p>Anna Balakhontseva builds the site while I run the project and keep an eye on results and deadlines.</p></div><div class="step"><div class="wk">Step 4</div><h3>Launch</h3><p>We connect Metrica and goals and, if needed, launch ads.</p></div></div>
+    <div class="steps"><div class="step"><div class="wk">Step 1</div><h3>Review and brief</h3><p>We look at your service, audience and the goal of the page, and fix the task in an agreed brief: what we do, how much, by when.</p></div><div class="step"><div class="wk">Step 2</div><h3>Structure and copy</h3><p>We agree the page structure and copy before the build, so finished work is not redone.</p></div><div class="step"><div class="wk">Step 3</div><h3>Build</h3><p>Anna Balakhontseva builds the site while I run the project and watch the deadlines. Interim results go to you for approval.</p></div><div class="step"><div class="wk">Step 4</div><h3>Launch and handover</h3><p>We connect Metrica and goals, check the site on phone and desktop, and hand it over. Ads can be launched if needed.</p></div></div>
+    <p class="pc-note"><b>Payment:</b> 50% before start, 50% after delivery, or as agreed in the brief.</p>
   </div>
 </section>
 
 <section class="section alt" id="price">
   <div class="wrap">
-    <h2>How much it costs</h2>
-    <p class="lead">Guideline: from $300 for a one-page site or a small website. I name the exact amount after reviewing the task.</p>
+    <h2>Formats and pricing</h2>
+    <p class="lead">Guideline: from $300 for a one-page site or a small website. Everything else I price by the task and name after the review.</p>
+    <div class="price-grid"><article class="price-card" data-cat="a"><span class="pc-tag">Format</span><h3 class="pc-name">One-page site</h3><p class="pc-desc">A landing page for one service or ad offer.</p><div class="pc-price">from $300 (guideline)</div><ul class="pc-feat"><li>Structure built around one request</li><li>Responsive layout</li><li>Metrica and goals</li><li>A form or a Telegram button</li></ul><div class="pc-foot"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Discuss the task</a></div></article><article class="price-card" data-cat="b"><span class="pc-tag">Format</span><h3 class="pc-name">Small website</h3><p class="pc-desc">Several pages: services, about, contacts.</p><div class="pc-price">as agreed in the brief</div><ul class="pc-feat"><li>Structure for services and queries</li><li>Basic SEO markup of pages</li><li>Metrica and goals</li><li>Page scope fixed in the brief</li></ul><div class="pc-foot"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Discuss the task</a></div></article><article class="price-card" data-cat="c"><span class="pc-tag">Format</span><h3 class="pc-name">Improving an existing site</h3><p class="pc-desc">Fixes and new pages on a site that already works.</p><div class="pc-price">as agreed in the brief</div><ul class="pc-feat"><li>Review of the current site</li><li>Fixing weak spots</li><li>A separate page for ads</li><li>Scope fixed in the brief</li></ul><div class="pc-foot"><a class="btn" href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Discuss the task</a></div></article></div>
+    <p class="pc-note"><b>Payment:</b> 50% before start, 50% after delivery, or as agreed in the brief. Advertising and promotion are paid separately, see <a href="/en/seo_direct/">Direct and SEO</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq-list"><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a0" id="faq-q0">What do you need from me to start?</button></h3><div class="faq-a" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p>A short description of the service and who it is for, a link to your current site or profile if you have one, and materials: logo, photos, copy. I will tell you what is missing.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">How much does a website cost?</button></h3><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Guideline: from $300 for a one-page site or a small website. I name the exact amount after the review and fix it in the brief.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">How does payment work?</button></h3><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>50% before start, 50% after delivery, or as agreed in the brief.</p></div></div></div><div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Can ads and SEO be added later?</button></h3><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Yes. The site is built with ads and search in mind, and I can run Direct and SEO separately or together.</p></div></div></div></div>
   </div>
 </section>
 
@@ -166,7 +223,7 @@ footer .priv{font-size:13px}
       <div class="blob b1"></div><div class="blob b2"></div>
       <h2>Free express review in 24 hours</h2>
       <p>Send me a link to your site, ads or profile on Telegram and briefly what you want to achieve. Within 24 hours I will send a review: what keeps you from getting leads and what to fix first.</p>
-      <a class="btn" href="https://t.me/dimzonru?text=Hello.%20I%27d%20like%20a%20free%20express%20review%20within%2024%20hours." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Get the review on Telegram</a>
+      <a class="btn" href="https://t.me/dimzonru?text=Hello.%20I%27d%20like%20a%20free%20express%20review%20within%2024%20hours." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Free express review of your task</a>
     </div>
   </div>
 </section>
@@ -202,6 +259,17 @@ function goal(name){ try { if (metrikaOn && typeof window.ym==="function") windo
 document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("[data-cta]");
   if (a) goal("telegram_click");
+});
+
+/* аккордеон FAQ */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q = item.querySelector(".faq-q");
+  q.addEventListener("click", function(){
+    var open = !item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(o){ if (o !== item) { o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded","false"); } });
+    item.classList.toggle("open", open);
+    q.setAttribute("aria-expanded", open ? "true" : "false");
+  });
 });
 </script>
 </body>
