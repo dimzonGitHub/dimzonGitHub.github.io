@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<meta name="yandex-verification" content="38298aca3bcb6956" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dimzon — ролик один раз, публикация везде</title>
@@ -343,7 +344,7 @@ section.hero{margin-top:0;padding-top:28px}
         <input type="text" id="handle" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80">
         <label class="f" for="reply" data-i18n="aud_reply_label"></label>
         <input type="text" id="reply" class="ym-disable-keys ym-hide-content" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
-        <input type="text" id="website" class="ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input type="text" id="hp_f7" class="ym-disable-keys" name="hp_f7" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button type="submit" class="btn" id="aud-submit" data-i18n="aud_btn"></button>
       </form>
       <div class="send-fail" id="aud-fail" role="alert" hidden>
@@ -802,7 +803,7 @@ function leadBody(kind, text, nick, contact) {
 // Заявка уходит владельцу в Telegram через посредника (токен бота не в сайте)
 // Калькулятор: ответ не ждём, дальше человек сам пишет в Telegram.
 function sendLead(kind, text, nick) {
-  if (!CONFIG.leadWebhook || $("#website").value) return;
+  if (!CONFIG.leadWebhook || $("#hp_f7").value) return;
   try {
     fetch(CONFIG.leadWebhook, {
       method: "POST", mode: "no-cors", keepalive: true,
@@ -880,7 +881,8 @@ function setAuditBusy(busy) {
 
 $("#audit-form").addEventListener("submit", async e => {
   e.preventDefault();
-  if (auditBusy || $("#website").value) return;
+  if (auditBusy) return;
+  if ($("#hp_f7").value) { $("#aud-fail").hidden = false; return; }
   const nick = $("#handle").value.trim();
   const contact = $("#reply").value.trim();
   if (!contact) {
