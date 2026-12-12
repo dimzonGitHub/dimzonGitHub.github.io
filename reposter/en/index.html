@@ -387,7 +387,7 @@ section.hero{margin-top:0;padding-top:28px}
 </div></section>
 </main>
 
-<footer><div class="wrap">Dimzon · Marketing, websites and AI automation for business<p class="privacy">This site uses Yandex Metrica and cookies and records on-page activity to improve the site.</p><p class="docs"><a href="/politika/">Privacy policy</a><a href="/consent/">Data processing consent</a><a href="/offer/">Public offer</a></p><p class="docs"><a href="/en/">Home</a><a href="/seo_direct/">Yandex Direct &amp; SEO</a><a href="/sites/">Websites turnkey</a><a href="/reposter/en/">Cross-posting (Reposter)</a><a href="/bots/">Telegram bots</a><a href="/automation/">AI &amp; automation</a></p></div></footer>
+<footer><div class="wrap">Dimzon · Marketing, websites and AI automation for business<p class="privacy">With your consent, this site uses cookies and Yandex Metrica and Microsoft Clarity and records on-page activity to improve the site.</p><p class="docs"><a href="/politika/">Privacy policy</a><a href="/consent/">Data processing consent</a><a href="/offer/">Public offer</a></p><p class="docs"><a href="/en/">Home</a><a href="/seo_direct/">Yandex Direct &amp; SEO</a><a href="/sites/">Websites turnkey</a><a href="/reposter/en/">Cross-posting (Reposter)</a><a href="/bots/">Telegram bots</a><a href="/automation/">AI &amp; automation</a></p></div></footer>
 
 <a class="float" id="float" href="#total"><span>Total per month</span><b id="f-sum"></b></a>
 
@@ -467,18 +467,7 @@ S.videos = function(n){return n+" videos";};
 // Блокировщик или ошибка загрузки tag.js сайт не ломают.
 const metrikaOn = Number(CONFIG.metrikaId) > 0 &&
   CONFIG.metrikaHost.toLowerCase().split(",").indexOf(location.hostname.toLowerCase()) !== -1;
-if (metrikaOn) {
-  try {
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j=0;j<e.scripts.length;j++) { if (e.scripts[j].src===r) return; }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-    window.ym(Number(CONFIG.metrikaId), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-  } catch (e) {}
-  // Microsoft Clarity: записи сессий и карты скролла (только на рабочем домене)
-  try { (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zmw5a15bcb"); } catch (e) {}
-}
+/* Метрика и Clarity грузятся из /cookie-consent.js только после согласия посетителя; до этого window.ym нет, goal() ничего не делает */
 // единственное место отправки целей; в имя цели не передавать ничего из введённого человеком
 function goal(name, params) {
   try {
@@ -789,5 +778,6 @@ if ("IntersectionObserver" in window) {
 
 calc();
 </script>
+<script src="/cookie-consent.js" defer data-clarity="1"></script>
 </body>
 </html>

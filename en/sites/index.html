@@ -238,7 +238,7 @@ footer .priv{font-size:13px}
 <footer><div class="wrap">
   <div>Dimzon · Dmitry · <a href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Telegram @dimzonru</a> · <a href="/en/">Home</a> · <a href="https://dimzon.ru/politika/" style="white-space:nowrap">Privacy policy</a> · <a href="https://dimzon.ru/consent/" style="white-space:nowrap">Data processing consent</a> · <a href="https://dimzon.ru/offer/" style="white-space:nowrap">Public offer</a></div>
   <div>Marketing, websites and AI automation for business</div>
-  <p class="priv">This site uses Yandex Metrica and cookies and records on-page activity to improve the site.</p>
+  <p class="priv">With your consent, this site uses cookies and Yandex Metrica and records on-page activity to improve the site.</p>
 </div></footer>
 
 <script>
@@ -249,16 +249,7 @@ const CONFIG = {
 };
 /* Yandex Metrica: production domains only */
 const metrikaOn = CONFIG.metrikaId > 0 && CONFIG.metrikaHost.split(",").indexOf(location.hostname.toLowerCase()) !== -1;
-if (metrikaOn) {
-  try {
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j=0;j<e.scripts.length;j++){ if(e.scripts[j].src===r){return;} }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-    window.ym(CONFIG.metrikaId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
-  } catch (e) {}
-}
+/* Метрика грузятся из /cookie-consent.js только после согласия посетителя; до этого window.ym нет, goal() ничего не делает */
 function goal(name, params){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name,params); } catch(e){} }
 if (!window.__ymTgClick) { window.__ymTgClick = 1; document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="t.me/dimzonru"]'); if (a) goal("click_telegram", { page: location.pathname }); }); }
 document.addEventListener("click", function(e){
@@ -277,5 +268,6 @@ document.querySelectorAll(".faq-item").forEach(function(item){
   });
 });
 </script>
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>

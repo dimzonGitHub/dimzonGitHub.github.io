@@ -335,7 +335,7 @@ ru: {
   ph_nick: "как к вам обращаться", ph_contact: "Telegram, почта или телефон", ph_about: "пару предложений",
   more: '<span>Другие услуги:</span> <a href="/reposter/ru/">Reposter</a><a href="/sites/">Сайты</a><a href="/bots/">Telegram-боты</a><a href="/automation/">Автоматизация</a><a href="/seo_direct/">Директ и SEO</a>',
   foot: "Видео и трафик для бизнеса",
-  foot_privacy: "Сайт использует Яндекс Метрику и cookie и записывает действия на странице, чтобы улучшать сайт."
+  foot_privacy: "После вашего согласия сайт использует cookie и Яндекс Метрику и записывает действия на странице, чтобы улучшать сайт."
 },
 en: {
   title: "Dimzon — CRM",
@@ -384,22 +384,13 @@ en: {
   ph_nick: "what to call you", ph_contact: "Telegram, email, or phone", ph_about: "a couple of lines",
   more: '<span>Other services:</span> <a href="/reposter/en/">Reposter</a><a href="/en/sites/">Websites</a><a href="/en/bots/">Telegram bots</a><a href="/en/automation/">Automation</a><a href="/en/seo_direct/">Direct and SEO</a>',
   foot: "Video and traffic for business",
-  foot_privacy: "This site uses Yandex Metrica and cookies and records on-page activity to improve the site."
+  foot_privacy: "With your consent, this site uses cookies and Yandex Metrica and records on-page activity to improve the site."
 }
 };
 
 const metrikaOn = Number(CONFIG.metrikaId) > 0 &&
   CONFIG.metrikaHost.toLowerCase().split(",").indexOf(location.hostname.toLowerCase()) !== -1;
-if (metrikaOn) {
-  try {
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j=0;j<e.scripts.length;j++) { if (e.scripts[j].src===r) return; }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-    window.ym(Number(CONFIG.metrikaId), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-  } catch (e) {}
-}
+/* Метрика грузятся из /cookie-consent.js только после согласия посетителя; до этого window.ym нет, goal() ничего не делает */
 function goal(name, params) {
   try {
     if (metrikaOn && typeof window.ym === "function") window.ym(Number(CONFIG.metrikaId), "reachGoal", name, params);
@@ -560,5 +551,6 @@ document.addEventListener("click", e => {
 
 setLang(detectLang());
 </script>
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>

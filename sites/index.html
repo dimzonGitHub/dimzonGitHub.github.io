@@ -238,7 +238,7 @@ footer .priv{font-size:13px}
 <footer><div class="wrap">
   <div>Dimzon · Дмитрий · <a href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>Telegram @dimzonru</a> · <a href="/">Главная</a> · <a href="https://dimzon.ru/politika/" style="white-space:nowrap">Политика конфиденциальности</a> · <a href="https://dimzon.ru/consent/" style="white-space:nowrap">Согласие на обработку данных</a> · <a href="https://dimzon.ru/offer/" style="white-space:nowrap">Договор оферты</a></div>
   <div>Маркетинг, сайты и ИИ-автоматизация для бизнеса</div>
-  <p class="priv">Сайт использует Яндекс Метрику и cookie и записывает действия на странице, чтобы улучшать сайт.</p>
+  <p class="priv">После вашего согласия сайт использует cookie и Яндекс Метрику и записывает действия на странице, чтобы улучшать сайт.</p>
 </div></footer>
 
 <script>
@@ -249,16 +249,7 @@ const CONFIG = {
 };
 /* Яндекс.Метрика: только на рабочих доменах */
 const metrikaOn = CONFIG.metrikaId > 0 && CONFIG.metrikaHost.split(",").indexOf(location.hostname.toLowerCase()) !== -1;
-if (metrikaOn) {
-  try {
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j=0;j<e.scripts.length;j++){ if(e.scripts[j].src===r){return;} }
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-    window.ym(CONFIG.metrikaId,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
-  } catch (e) {}
-}
+/* Метрика грузятся из /cookie-consent.js только после согласия посетителя; до этого window.ym нет, goal() ничего не делает */
 function goal(name, params){ try { if (metrikaOn && typeof window.ym==="function") window.ym(CONFIG.metrikaId,"reachGoal",name,params); } catch(e){} }
 if (!window.__ymTgClick) { window.__ymTgClick = 1; document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="t.me/dimzonru"]'); if (a) goal("click_telegram", { page: location.pathname }); }); }
 document.addEventListener("click", function(e){
@@ -277,5 +268,6 @@ document.querySelectorAll(".faq-item").forEach(function(item){
   });
 });
 </script>
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>

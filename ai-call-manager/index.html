@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Автоматизированный менеджер заказов</title>
-<script>(function(){var h=location.hostname.toLowerCase();if(["dimzon.ru","www.dimzon.ru","dimzongithub.github.io"].indexOf(h)===-1)return;try{(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<e.scripts.length;j++){if(e.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");window.ym(114701590,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true})}catch(e){}})()</script>
 <script>(function(){var d=document.documentElement;if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.className+=" js"})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +250,7 @@ section{padding:40px 0 36px}
 <p class="muted">затем улучшение базы данных и автоматизация обработки заказов</p>
 <button type="button" class="btn" data-order>Заказать</button>
 </section>
-<footer>Страница собирает обезличенную статистику просмотров<br><a href="politika.html">Политика обработки персональных данных</a></footer>
+<footer>После вашего согласия страница собирает обезличенную статистику просмотров<br><a href="politika.html">Политика обработки персональных данных</a></footer>
 <div class="modal" id="order" hidden>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="order-title">
 <button type="button" class="x" data-close aria-label="Закрыть">&times;</button>
@@ -359,5 +358,6 @@ fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8
 });
 })();
 </script>
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>
