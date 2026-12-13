@@ -92,11 +92,24 @@
     ".dzc-ch{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}" +
     ".dzc-chp{margin-top:8px;font-size:13px}" +
     "@media (prefers-color-scheme:dark){.dzc{background:#1c1f26;color:#eceef3;border-color:#343944}.dzc button{background:#1c1f26;color:#eceef3;border-color:#eceef3}.dzc button.dzc-y{background:#eceef3;color:#16181d}}" +
-    "@media (max-width:480px){.dzc{left:8px;right:8px;bottom:8px}.dzc .dzc-b{width:100%}.dzc button{flex:1}}";
+    "html.dzc-open{scroll-padding-bottom:var(--dzc-h,0px)}" +
+    "html.dzc-open body{padding-bottom:var(--dzc-h,0px)}" +
+    "html.dzc-open .float{bottom:calc(var(--dzc-h, 0px) + 8px)}" +
+    "@media (max-width:480px){.dzc{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px;font-size:13px;line-height:1.3}.dzc .dzc-b{width:100%}.dzc button{flex:1;padding:8px 10px}}";
 
   var box = null;
   function esc(s) { return s; }
-  function hide() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+  function hide() {
+    if (box && box.parentNode) box.parentNode.removeChild(box);
+    box = null;
+    document.documentElement.classList.remove("dzc-open");
+    document.documentElement.style.removeProperty("--dzc-h");
+  }
+  function fitBanner() {
+    if (!box) return;
+    document.documentElement.style.setProperty("--dzc-h", (box.offsetHeight + 12) + "px");
+    document.documentElement.classList.add("dzc-open");
+  }
   function show() {
     if (box) return;
     box = document.createElement("div");
@@ -114,6 +127,7 @@
       if (was) { dropCookies(); location.reload(); } else { dropCookies(); }
     });
     document.body.appendChild(box);
+    fitBanner();
   }
 
   function addFooterLink() {
@@ -133,6 +147,7 @@
     var st = document.createElement("style");
     st.textContent = css;
     document.head.appendChild(st);
+    window.addEventListener("resize", fitBanner);
     addFooterLink();
     var c = getChoice();
     if (c === "accepted") loadCounters();
