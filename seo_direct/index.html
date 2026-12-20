@@ -253,6 +253,14 @@ p,li,.lead,.dial-cap,.stat>span,.step p,.syn-card p{text-wrap:pretty}
 .case-text{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .case-text b{color:var(--ink);font-weight:700}
 .case-note{margin-top:14px;font-size:13px;line-height:1.5;color:var(--muted);opacity:.9}
+.case.wide{grid-column:1/-1}
+.case.wide h3{max-width:none}
+.case-sec{margin-top:18px;font-size:15px;color:var(--muted)}
+.case-sec:first-of-type{margin-top:22px}
+.case-sec b{color:var(--ink);font-weight:700}
+.case-sec ul{list-style:none;margin:8px 0 0;padding:0}
+.case-sec li{position:relative;padding-left:18px;margin-top:6px}
+.case-sec li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--rc)}
 .cases-cta{margin-top:34px}
 @container (max-width:440px){
   .case-ba{grid-template-columns:minmax(0,1fr)}
@@ -1250,6 +1258,32 @@ const CASES = [
     ],
     "text": "Расход 41 803 ₽, кликов 630. Ставки корректировали каждый месяц, конверсия держалась **от 2,95% до 9,30%**, заявки поступали без пропусков.",
     "note": ""
+  },
+  {
+    "id": "hunting-fishing-shop",
+    "active": true,
+    "wide": true,
+    "niche": "",
+    "geo": "",
+    "title": "Интернет-магазин снаряжения для охоты и рыбалки",
+    "blocks": [
+      {"h": "Задача.", "p": "Переехать на новый домен, не потеряв заказы, и понять, сколько на самом деле стоит заказ из Яндекс Директа."},
+      {"h": "Что сделал.", "ul": [
+        "Разобрал Директ, Метрику и сайт за квартал и за год.",
+        "Посчитал цену заказа по кампаниям, типам запросов и площадкам.",
+        "Проверил, какие заказы и звонки попадают в отчёты.",
+        "Составил план переезда и ТЗ на постраничную переадресацию."
+      ]},
+      {"h": "Что нашёл.", "ul": [
+        "Около половины бюджета уходило на запросы с названием магазина.",
+        "Заказ из ретаргетинга стоил в 2,4 раза дороже среднего.",
+        "Заказ по брендам конкурентов был в 2,5 раза дороже, чем по своему.",
+        "Покупки в 1 клик, звонки и выкуп не попадали в отчёты.",
+        "Больше 40% заказов приходили без рекламы, со старого адреса."
+      ]},
+      {"h": "Результат.", "p": "Переезд выполнен. У владельца есть план чистки кампаний и учёта заказов."}
+    ],
+    "note": ""
   }
 ];
 function mk(tag, cls, text){
@@ -1279,7 +1313,7 @@ function caseBox(cls, d, head){
 function ruPlural(n, f){ var m = n % 100, d = n % 10; return (m > 10 && m < 15) ? f[2] : d === 1 ? f[0] : (d > 1 && d < 5) ? f[1] : f[2]; }
 const RAILS = ["var(--accent)", "#7f95ff", "#a98af0", "var(--org)", "#3fd69a", "#dcdc5a"];
 function renderCases(){
-  var list = CASES.filter(function(c){ return c.active && c.niche && c.title; }).slice(0, 12);
+  var list = CASES.filter(function(c){ return c.active && (c.niche || c.blocks) && c.title; }).slice(0, 12);
   var sec = $("#cases"), feat = $("#caseFeat"), rest = $("#caseRest");
   if (!sec || !feat || !rest) return;
   if (!list.length) { sec.hidden = true; $$('a[href="#cases"]').forEach(function(l){ l.hidden = true; }); return; }  // кейсов нет: ссылки на раздел скрыты
@@ -1288,9 +1322,12 @@ function renderCases(){
     card.setAttribute("data-reveal", ""); card.setAttribute("data-d", String(idx % 3 + 1));
     card.style.setProperty("--rc", RAILS[idx % RAILS.length]);
     card.appendChild(mk("div", "rail"));
-    var tag = mk("div", "case-tag"); tag.appendChild(document.createElement("i"));
-    tag.appendChild(document.createTextNode(nb(c.niche + (c.geo ? " · " + c.geo : ""))));
-    card.appendChild(tag);
+    if (c.wide) card.classList.add("wide");
+    if (c.niche) {
+      var tag = mk("div", "case-tag"); tag.appendChild(document.createElement("i"));
+      tag.appendChild(document.createTextNode(nb(c.niche + (c.geo ? " · " + c.geo : ""))));
+      card.appendChild(tag);
+    }
     card.appendChild(mk("h3", "", c.title));
     var ms = (c.metrics || []).filter(function(m){ return m && m.value; }).slice(0, 3);
     if (ms.length) {
@@ -1315,6 +1352,13 @@ function renderCases(){
       });
       card.appendChild(wrap);
     }
+    (c.blocks || []).forEach(function(bl){
+      var sec2 = mk("div", "case-sec");
+      if (bl.h) { sec2.appendChild(mk("b", "", bl.h)); }
+      if (bl.p) { sec2.appendChild(document.createTextNode(" " + nb(bl.p))); }
+      if (bl.ul) { var ul = document.createElement("ul"); bl.ul.forEach(function(t){ ul.appendChild(mk("li", "", t)); }); sec2.appendChild(ul); }
+      card.appendChild(sec2);
+    });
     if (c.text) card.appendChild(rich(mk("p", "case-text"), c.text));
     if (c.note) card.appendChild(mk("p", "case-note", c.note));
     (idx < 2 ? feat : rest).appendChild(card);
