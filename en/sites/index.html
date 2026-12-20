@@ -148,6 +148,34 @@ footer .priv{font-size:13px}
 @media(max-width:980px){.price-grid,.syn-grid.g3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+.brief-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 28px 32px;max-width:860px}
+.brief-box>p{color:var(--muted);margin-bottom:18px}
+.brief-d>summary{list-style:none;cursor:pointer;display:inline-flex}
+.brief-d>summary::-webkit-details-marker{display:none}
+.brief-d[open]>summary{margin-bottom:22px}
+.bq-b{border:0;border-top:1px solid var(--line);padding:22px 0 6px;margin:0}
+.bq-b legend{font:700 clamp(17px,2vw,20px)/1.25 var(--head);padding:0 12px 0 0;color:var(--accent)}
+.bq{margin:0 0 18px}
+.bq-l{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.bq-r{color:var(--accent)}
+.bq-h{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
+.bq-in{display:block;width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--body);resize:vertical}
+.bq-in:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(207,207,64,.25)}
+.bq-in[aria-invalid=true]{border-color:var(--neg)}
+.bq-o{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:6px}
+.bq-c{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--line2);border-radius:999px;cursor:pointer;font-size:15px;min-height:40px}
+.bq-c input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.bq-c:has(input:checked){border-color:var(--accent);background:rgba(207,207,64,.1)}
+.bq-ag{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 6px;cursor:pointer}
+.bq-ag input{accent-color:var(--accent);width:22px;height:22px;flex:none;margin:0}
+.bq-e{color:#ff7a7e;font-size:14px;margin:6px 0 0}.bq-e:empty{display:none}
+.bq-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+.bq-m{margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:600;font-size:15px}.bq-m[hidden]{display:none}
+.bq-m.ok{background:rgba(15,169,104,.14);border:1px solid rgba(15,169,104,.5)}
+.bq-m.fail{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5)}
+.bq-send{margin-top:14px}.bq-send:disabled{opacity:.6;cursor:progress}
+@media(max-width:760px){.brief-box{padding:20px 16px 24px}}
 </style>
 </head>
 <body>
@@ -170,6 +198,7 @@ footer .priv{font-size:13px}
     <h1>A turnkey website that <span class="y">brings in leads</span></h1>
     <p class="hero-sub">Running ads but getting no leads from your site? I build a one-page site or a small website for your service: structure built around one request, Metrica and goals, ready for Yandex Direct and SEO. From $300 as a guide, payment 50% before start and 50% on delivery. Websites are built by Anna Balakhontseva, and I run the project from start to finish. <b>18 years in the field, I work directly, with no agencies or account managers.</b></p>
     <div class="hero-cta">
+      <a class="btn" href="#brief" data-brief-open>I want a website</a>
       <a class="btn" href="https://t.me/dimzonru?text=Hello.%20I%27d%20like%20to%20discuss%20building%20a%20website." target="_blank" rel="noopener" data-cta><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.3 2.7 10.6c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.1-1.5ZM8.5 13.2l9.7-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.3-1.8-4.7Z"/></svg>Message me on Telegram</a>
       <a class="ghost" href="#price">Formats and prices →</a>
     </div>
@@ -223,6 +252,156 @@ footer .priv{font-size:13px}
   </div>
 </section>
 
+<section class="section" id="brief">
+  <div class="wrap">
+    <div class="brief-box">
+      <h2>Website brief</h2>
+      <p>Want a turnkey website? Answer the questions below: I will turn your answers into a technical specification and come back with an offer. Only your name and contact are required, the rest is optional, short answers are fine.</p>
+      <details class="brief-d" id="brief-d">
+        <summary class="btn">Fill in the brief</summary>
+        <form id="brief-form" novalidate data-lang="en">
+<fieldset class="bq-b"><legend>Contacts</legend>
+<div class="bq" data-q="Your name"><label class="bq-l" for="bq1">Your name <span class="bq-r" aria-hidden="true">*</span></label>
+<input class="bq-in" id="bq1" name="bq1" type="text" maxlength="200" required>
+</div>
+<div class="bq" data-q="How to reach you"><label class="bq-l" for="bq2">How to reach you <span class="bq-r" aria-hidden="true">*</span></label><span class="bq-h" id="bq2-h">phone, Telegram or email</span>
+<input class="bq-in" id="bq2" name="bq2" type="text" maxlength="200" required aria-describedby="bq2-h">
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>Company and owner</legend>
+<div class="bq" data-q="Company name and what you do"><label class="bq-l" for="bq3">Company name and what you do</label><span class="bq-h" id="bq3-h">in your own words</span>
+<textarea class="bq-in" id="bq3" name="bq3" rows="3" maxlength="500" aria-describedby="bq3-h"></textarea>
+</div>
+<div class="bq" data-q="Where you work and for how long"><label class="bq-l" for="bq4">Where you work and for how long</label>
+<input class="bq-in" id="bq4" name="bq4" type="text" maxlength="200">
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>Services and what sets you apart</legend>
+<div class="bq" data-q="What you sell and your 3 main services"><label class="bq-l" for="bq5">What you sell and your 3 main services</label>
+<textarea class="bq-in" id="bq5" name="bq5" rows="3" maxlength="500"></textarea>
+</div>
+<div class="bq" data-q="How you differ from competitors"><label class="bq-l" for="bq6">How you differ from competitors</label>
+<textarea class="bq-in" id="bq6" name="bq6" rows="3" maxlength="500"></textarea>
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>Clients and their problems</legend>
+<div class="bq" data-q="Who your client is"><label class="bq-l" for="bq7">Who your client is</label>
+<textarea class="bq-in" id="bq7" name="bq7" rows="3" maxlength="500"></textarea>
+</div>
+<div class="bq" data-q="What client problem you solve"><label class="bq-l" for="bq8">What client problem you solve</label>
+<textarea class="bq-in" id="bq8" name="bq8" rows="3" maxlength="500"></textarea>
+</div>
+<div class="bq" role="group" aria-labelledby="bq9-l" data-q="How clients find you now"><span class="bq-l" id="bq9-l">How clients find you now</span><div class="bq-o">
+<label class="bq-c"><input type="checkbox" name="bq9" value="Referrals"><span>Referrals</span></label>
+<label class="bq-c"><input type="checkbox" name="bq9" value="Yandex or Google search"><span>Yandex or Google search</span></label>
+<label class="bq-c"><input type="checkbox" name="bq9" value="Ads"><span>Ads</span></label>
+<label class="bq-c"><input type="checkbox" name="bq9" value="Social media"><span>Social media</span></label>
+<label class="bq-c"><input type="checkbox" name="bq9" value="Maps"><span>Maps</span></label>
+<label class="bq-c"><input type="checkbox" name="bq9" value="Other"><span>Other</span></label>
+</div></div>
+</fieldset>
+<fieldset class="bq-b"><legend>Prices and formats</legend>
+<div class="bq" role="group" aria-labelledby="bq10-l" data-q="How you sell"><span class="bq-l" id="bq10-l">How you sell</span><div class="bq-o">
+<label class="bq-c"><input type="checkbox" name="bq10" value="One-time purchase"><span>One-time purchase</span></label>
+<label class="bq-c"><input type="checkbox" name="bq10" value="Subscription"><span>Subscription</span></label>
+<label class="bq-c"><input type="checkbox" name="bq10" value="On request"><span>On request</span></label>
+<label class="bq-c"><input type="checkbox" name="bq10" value="Other"><span>Other</span></label>
+</div></div>
+<div class="bq" data-q="Approximate price range, any discounts or promotions"><label class="bq-l" for="bq11">Approximate price range, any discounts or promotions</label>
+<input class="bq-in" id="bq11" name="bq11" type="text" maxlength="200">
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>Reviews and trust</legend>
+<div class="bq" data-q="Do you have reviews, case studies, certificates, guarantees"><label class="bq-l" for="bq12">Do you have reviews, case studies, certificates, guarantees</label><span class="bq-h" id="bq12-h">and which of them can be shown publicly</span>
+<textarea class="bq-in" id="bq12" name="bq12" rows="3" maxlength="500" aria-describedby="bq12-h"></textarea>
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>What the site should do</legend>
+<div class="bq" role="group" aria-labelledby="bq13-l" data-q="The main visitor action"><span class="bq-l" id="bq13-l">The main visitor action</span><span class="bq-h" id="bq13-h">what a visitor should do on the site</span><div class="bq-o">
+<label class="bq-c"><input type="radio" name="bq13" value="Call"><span>Call</span></label>
+<label class="bq-c"><input type="radio" name="bq13" value="Leave a request"><span>Leave a request</span></label>
+<label class="bq-c"><input type="radio" name="bq13" value="Book"><span>Book</span></label>
+<label class="bq-c"><input type="radio" name="bq13" value="Buy"><span>Buy</span></label>
+<label class="bq-c"><input type="radio" name="bq13" value="Pay online"><span>Pay online</span></label>
+<label class="bq-c"><input type="radio" name="bq13" value="Other"><span>Other</span></label>
+</div></div>
+<div class="bq" role="group" aria-labelledby="bq14-l" data-q="Sections you need"><span class="bq-l" id="bq14-l">Sections you need</span><div class="bq-o">
+<label class="bq-c"><input type="checkbox" name="bq14" value="About"><span>About</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="Services"><span>Services</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="Prices"><span>Prices</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="Portfolio"><span>Portfolio</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="Reviews"><span>Reviews</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="FAQ"><span>FAQ</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="Blog"><span>Blog</span></label>
+<label class="bq-c"><input type="checkbox" name="bq14" value="Contacts"><span>Contacts</span></label>
+</div></div>
+<div class="bq" role="group" aria-labelledby="bq15-l" data-q="Do you need online booking"><span class="bq-l" id="bq15-l">Do you need online booking</span><div class="bq-o">
+<label class="bq-c"><input type="radio" name="bq15" value="Yes"><span>Yes</span></label>
+<label class="bq-c"><input type="radio" name="bq15" value="No"><span>No</span></label>
+<label class="bq-c"><input type="radio" name="bq15" value="Not sure"><span>Not sure</span></label>
+</div></div>
+<div class="bq" role="group" aria-labelledby="bq16-l" data-q="Do you need online payment"><span class="bq-l" id="bq16-l">Do you need online payment</span><div class="bq-o">
+<label class="bq-c"><input type="radio" name="bq16" value="Yes"><span>Yes</span></label>
+<label class="bq-c"><input type="radio" name="bq16" value="No"><span>No</span></label>
+<label class="bq-c"><input type="radio" name="bq16" value="Not sure"><span>Not sure</span></label>
+</div></div>
+<div class="bq" role="group" aria-labelledby="bq17-l" data-q="Site languages"><span class="bq-l" id="bq17-l">Site languages</span><div class="bq-o">
+<label class="bq-c"><input type="checkbox" name="bq17" value="Russian"><span>Russian</span></label>
+<label class="bq-c"><input type="checkbox" name="bq17" value="English"><span>English</span></label>
+<label class="bq-c"><input type="checkbox" name="bq17" value="Other"><span>Other</span></label>
+</div></div>
+</fieldset>
+<fieldset class="bq-b"><legend>Style</legend>
+<div class="bq" data-q="Sites you like"><label class="bq-l" for="bq18">Sites you like</label>
+<textarea class="bq-in" id="bq18" name="bq18" rows="3" maxlength="500"></textarea>
+</div>
+<div class="bq" role="group" aria-labelledby="bq19-l" data-q="Mood of the site"><span class="bq-l" id="bq19-l">Mood of the site</span><div class="bq-o">
+<label class="bq-c"><input type="checkbox" name="bq19" value="Strict"><span>Strict</span></label>
+<label class="bq-c"><input type="checkbox" name="bq19" value="Friendly"><span>Friendly</span></label>
+<label class="bq-c"><input type="checkbox" name="bq19" value="Premium"><span>Premium</span></label>
+<label class="bq-c"><input type="checkbox" name="bq19" value="Light and bright"><span>Light and bright</span></label>
+<label class="bq-c"><input type="checkbox" name="bq19" value="Minimal"><span>Minimal</span></label>
+</div></div>
+<div class="bq" data-q="Colors"><label class="bq-l" for="bq20">Colors</label>
+<input class="bq-in" id="bq20" name="bq20" type="text" maxlength="200">
+</div>
+<div class="bq" role="group" aria-labelledby="bq21-l" data-q="Do you have a logo"><span class="bq-l" id="bq21-l">Do you have a logo</span><div class="bq-o">
+<label class="bq-c"><input type="radio" name="bq21" value="Yes"><span>Yes</span></label>
+<label class="bq-c"><input type="radio" name="bq21" value="No"><span>No</span></label>
+<label class="bq-c"><input type="radio" name="bq21" value="Need one made"><span>Need one made</span></label>
+</div></div>
+<div class="bq" data-q="Your domain (if any) and social networks"><label class="bq-l" for="bq22">Your domain (if any) and social networks</label>
+<input class="bq-in" id="bq22" name="bq22" type="text" maxlength="200">
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>Must-haves and no-gos</legend>
+<div class="bq" data-q="What must be on the site"><label class="bq-l" for="bq23">What must be on the site</label>
+<textarea class="bq-in" id="bq23" name="bq23" rows="3" maxlength="500"></textarea>
+</div>
+<div class="bq" data-q="What should not be on the site"><label class="bq-l" for="bq24">What should not be on the site</label>
+<textarea class="bq-in" id="bq24" name="bq24" rows="3" maxlength="500"></textarea>
+</div>
+</fieldset>
+<fieldset class="bq-b"><legend>Timing and budget</legend>
+<div class="bq" data-q="When you need the site"><label class="bq-l" for="bq25">When you need the site</label>
+<input class="bq-in" id="bq25" name="bq25" type="text" maxlength="200">
+</div>
+<div class="bq" data-q="Approximate budget"><label class="bq-l" for="bq26">Approximate budget</label>
+<input class="bq-in" id="bq26" name="bq26" type="text" maxlength="200">
+</div>
+</fieldset>
+          <div class="bq-hp" aria-hidden="true"><label for="bq-hp">Do not fill</label><input type="text" id="bq-hp" name="hp_f7" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></div>
+          <label class="bq-ag"><input type="checkbox" id="bq-agree" aria-required="true"><span>I agree to the <a href="https://dimzon.ru/consent/" target="_blank" rel="noopener">personal data processing</a>, the <a href="https://dimzon.ru/politika/" target="_blank" rel="noopener">privacy policy</a> and the <a href="https://dimzon.ru/offer/" target="_blank" rel="noopener">offer agreement</a>.</span></label>
+          <p class="bq-e" id="bq-err" role="alert"></p>
+          <button class="btn bq-send" type="submit">Send the brief</button>
+          <p class="bq-m ok" role="status" hidden>Thank you, the brief is received. I will prepare the specification and reply soon.</p>
+          <p class="bq-m fail" role="alert" hidden>Could not send, message me on Telegram <a href="https://t.me/dimzonru" target="_blank" rel="noopener" data-cta>@dimzonru</a></p>
+        </form>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="cta">
   <div class="wrap">
     <div class="cta-box">
@@ -272,5 +451,6 @@ document.querySelectorAll(".faq-item").forEach(function(item){
 </script>
 <script src="/cookie-consent.js" defer></script>
 <script src="/callback-modal.js" defer></script>
+<script src="/brief.js" defer></script>
 </body>
 </html>
