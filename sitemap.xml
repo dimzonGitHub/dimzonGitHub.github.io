@@ -2,77 +2,98 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dimzon.ru/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/en/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/reposter/ru/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/reposter/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/reposter/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/reposter/ru/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/reposter/en/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/reposter/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/reposter/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/reposter/ru/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/seo_direct/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/seo_direct/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/seo_direct/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/seo_direct/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/en/seo_direct/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/seo_direct/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/seo_direct/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/seo_direct/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/sites/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/sites/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/sites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/sites/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/en/sites/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/sites/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/sites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/sites/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/bots/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/bots/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/bots/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/bots/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/en/bots/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/bots/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/bots/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/bots/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/automation/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/automation/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/automation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/automation/"/>
   </url>
   <url>
     <loc>https://dimzon.ru/en/automation/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dimzon.ru/automation/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dimzon.ru/en/automation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimzon.ru/automation/"/>
   </url>
-  <url><loc>https://dimzon.ru/consent/</loc></url>
-  <url><loc>https://dimzon.ru/offer/</loc></url>
-  <url><loc>https://dimzon.ru/politika/</loc></url>
+  <url>
+    <loc>https://dimzon.ru/consent/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/offer/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://dimzon.ru/politika/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
 </urlset>
