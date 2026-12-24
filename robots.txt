@@ -1,4 +1,74 @@
 User-agent: *
 Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: Yandex
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid
+
+User-agent: YandexAdditional
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /crm/
+Disallow: /ai-call-manager/
+Disallow: /avtomenedzher-zakazov-xnskw7iotkj/
+Disallow: /remington/
+Disallow: /remington_full/
 
 Sitemap: https://dimzon.ru/sitemap.xml
