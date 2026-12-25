@@ -1,4 +1,4 @@
-/* Общий попап «Заказать звонок» + стили кнопки и значка Telegram в шапке.
+/* Общий попап «Заказать звонок». Стили кнопки и значка Telegram в шапке: /assets/header.css.
    Подключение: <script src="/callback-modal.js" defer></script>
    Кнопка в шапке: <button data-callback-open>. Логика отправки та же, что в snippets/callback-form.html. */
 (function () {
@@ -27,22 +27,8 @@
     eEmpty: "Введите номер телефона", eShort: "Номер неполный: нужно 10 цифр после +7", eAgree: "Нужно согласие на обработку персональных данных", pageLabel: "Обратный звонок"
   };
 
-  /* ---------- стили: кнопка/значок в шапке + модал ---------- */
+  /* ---------- стили модала ---------- */
   var css = [
-    ".cbm-hgrp{display:inline-flex;align-items:center;gap:8px;flex:none}",
-    "header.top>.wrap>.cbm-hgrp{margin-right:12px}",
-    "@media(max-width:1060px){header.top>.wrap>.cbm-hgrp{margin-left:auto}}",
-    ".cbm-tg{display:inline-flex;align-items:center;justify-content:center;flex:none;width:48px;height:34px;border-radius:999px;background:#3d9ae8;color:#fff;text-decoration:none;transition:background .2s,transform .2s}",
-    ".cbm-tg:hover{background:#56aaf2;transform:translateY(-1px)}",
-    ".cbm-tg:focus-visible{outline:2px solid #fff;outline-offset:3px}",
-    ".cbm-tg svg{width:20px;height:20px;fill:#fff;display:block}",
-    "header.top .cbm-call{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid var(--accent,#cfcf40);background:var(--accent,#cfcf40);color:#1c1c1a;font:700 14px/1.2 var(--body,'Manrope',system-ui,sans-serif);white-space:nowrap;cursor:pointer;transition:background .2s,transform .2s;margin:0}",
-    "header.top .cbm-call:hover{background:#dcdc5a;border-color:#dcdc5a;transform:translateY(-1px)}",
-    "@media(max-width:620px){.cbm-hgrp{gap:6px}.cbm-tg{width:40px;height:30px}.cbm-tg svg{width:17px;height:17px}header.top .cbm-call{min-height:36px;padding:6px 11px;font-size:12.5px}header.top>.wrap>.cbm-hgrp{margin-right:8px}}",
-    "@media(max-width:380px){.cbm-tg{width:34px;height:28px}header.top .cbm-call{padding:6px 9px;font-size:12px}}",
-    "@media(max-width:620px){header.top>.wrap>.cbm-hgrp~.hmob{margin-left:0;margin-right:0}header.top .hmob summary{padding:0 12px;min-height:36px;font-size:12px}header.top .hright{gap:6px}header.top .hright .ghost{font-size:13px}header.top .logo{font-size:16px;letter-spacing:.03em;gap:7px}header.top .logo img{width:28px;height:28px}header.top .burger{width:40px;height:40px;flex:none}}",
-    "@media(max-width:620px){header.top .lang a{min-width:34px;min-height:34px;font-size:12px;letter-spacing:.06em}header.top .lang button{min-width:34px;min-height:34px;font-size:12px;letter-spacing:.06em}}",
-    "@media(max-width:460px){header.top>.wrap{padding-left:10px;padding-right:10px;gap:6px}header.top .logo{font-size:14px;letter-spacing:.02em;gap:6px}header.top .logo img{width:26px;height:26px}header.top .hmob summary{padding:0 8px;font-size:11px;letter-spacing:.04em;min-height:34px}header.top .lang a,header.top .lang button{min-width:30px;min-height:32px}.cbm-tg{width:36px;height:28px}header.top .cbm-call{padding:6px 8px;font-size:12px}header.top .hright .ghost{font-size:12px}.cbm-hgrp{gap:5px}header.top>.wrap>.cbm-hgrp{margin-right:0}}",
     ".cbm-ov{position:fixed;inset:0;z-index:2147483100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,9,.72);overflow-y:auto}",
     ".cbm-ov.cbm-open{display:flex}",
     "html.cbm-lock{overflow:hidden}",
