@@ -1091,6 +1091,7 @@ function renderCases(){
   $("#caseWord").textContent = ruPlural(list.length, ["project", "projects", "projects"]);
   sec.hidden = false;
 }
+function ruPlural(n, f){ return n === 1 ? f[0] : f[1]; }
 renderCases();
 
 
