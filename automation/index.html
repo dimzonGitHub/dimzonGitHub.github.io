@@ -133,7 +133,15 @@ footer .priv{font-size:13px}
 .note{color:var(--muted);font-size:15px;max-width:760px;margin-top:24px}
 .note b{color:var(--ink)}
 
+.pcard{display:flex;align-items:center;gap:18px;max-width:640px;margin-bottom:32px;padding:14px 18px;border:1px solid rgba(207,207,64,.45);border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.pcard:hover{border-color:var(--accent)}
+.pcard img{width:120px;height:auto;border-radius:10px;flex:none}
+.pcard span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.pcard strong{display:block;font:700 18px/1.3 var(--head)}
+.pcard em{display:block;margin-top:4px;color:var(--accent);font-style:normal;font-weight:700;font-size:14px}
+@media(max-width:520px){.pcard img{width:84px}.pcard{gap:12px;padding:12px}}
 </style>
+<link rel="stylesheet" href="/assets/header.css?v=1">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -151,6 +159,7 @@ footer .priv{font-size:13px}
 <section class="hero" id="top">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap hero-in">
+    <a class="pcard" href="/tg-uploader/"><img src="/assets/og-tg-uploader.webp" width="1200" height="630" alt="TG Uploader"><div><strong>TG Uploader</strong><span>Моя программа: фото и видео в Telegram без сжатия, как в облако. Windows и Mac.</span><em>Подробнее →</em></div></a>
     <span class="eyebrow">ИИ · автоматизация · меньше рутины</span>
     <h1>Автоматизация рутины: <span class="y">ИИ-менеджер</span>, автоответы и сбор данных</h1>
     <p class="hero-sub">Вы или команда по кругу ищете, копируете и отвечаете на одинаковые вопросы? Это можно передать скрипту или ИИ. Настраиваю ИИ-менеджера в Telegram (от $150 разово + $30 в месяц), автоответ по кодовому слову ($30 в месяц), парсинг и обработку заявок: цена по ТЗ после короткого разбора. <b>18 лет в профессии, работаю напрямую, без агентств и менеджеров.</b></p>
@@ -219,6 +228,7 @@ footer .priv{font-size:13px}
   <div>Маркетинг, сайты и ИИ-автоматизация для бизнеса</div>
   <p class="priv">После вашего согласия сайт использует cookie и Яндекс Метрику и записывает действия на странице, чтобы улучшать сайт.</p>
 <p class="updated">Обновлено: декабрь 2026</p>
+<p class="proj"><a href="/#projects">Мои проекты</a> · <a href="/tg-uploader/">TG Uploader</a></p>
 </div></footer>
 
 <script>
@@ -248,6 +258,6 @@ document.querySelectorAll(".faq-item").forEach(function(item){
 });
 </script>
 <script src="/cookie-consent.js" defer></script>
-<script src="/callback-modal.js" defer></script>
+<script src="/callback-modal.js?v=2" defer></script>
 </body>
 </html>
