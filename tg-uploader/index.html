@@ -150,20 +150,29 @@ footer .priv{font-size:13px}
 .dl-phone .btn{width:100%}
 .dl-phone p.alt{margin-top:12px;color:var(--muted);font-size:14px}
 .dl-phone p.alt a{display:inline-block;padding:10px 8px}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.feat li{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px}
-.feat h3{font-size:16px;margin:14px 0 8px}
-.feat p{color:var(--muted);font-size:15px}
 .fi{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#features,#perks{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.do-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.do-grid li{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:32px}
+.do-grid .fi{box-sizing:content-box;width:30px;height:30px;padding:14px;border-radius:18px;background:var(--accent);stroke:#1c1c1a}
+.do-grid h3{font-size:clamp(19px,2.2vw,24px);margin:22px 0 10px}
+.do-grid p{color:var(--muted)}
+.who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.who-grid li{border-top:4px solid var(--accent);border-radius:4px;background:linear-gradient(180deg,rgba(207,207,64,.12),rgba(207,207,64,0));padding:24px 20px}
+.who-grid h3{color:var(--accent);font-size:clamp(17px,1.8vw,20px);margin-bottom:10px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.perks li{position:relative;padding:13px 0 13px 22px;border-bottom:1px solid var(--line)}
+.perks li::before{content:"";position:absolute;left:0;top:calc(13px + .8em - 4px);width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .screens{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .screens figcaption{margin-top:6px;text-align:center;color:var(--muted);font-size:14px}
 .cta-box .dl-big,.cta-box .dl-phone{position:relative}
 .cta-box .dl-big{justify-content:center;margin:0 0 22px}
 .cta-box .dl-phone{max-width:420px;margin:0 auto 22px}
 .cta-box .btn.tg{background:#3d9ae8;border-color:#3d9ae8;color:#fff}
-@media(max-width:980px){.feat{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.tgu .hero{padding:36px 0 48px}.hero-grid,.screens{grid-template-columns:minmax(0,1fr)}.dl-big,.cta-box .dl-big{display:none}.dl-phone{display:block}.screens{max-width:420px;margin:0 auto}}
-@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}.cta-box .btn{padding-left:16px;padding-right:16px}}
+@media(max-width:760px){.who-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.do-grid,.perks{grid-template-columns:minmax(0,1fr)}.do-grid li{padding:24px}}
+@media(max-width:520px){.cta-box .btn{padding-left:16px;padding-right:16px}}
 .google-fav{margin:14px 0 0;max-width:100%}.google-fav a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;font:400 14px/1.3 inherit;white-space:normal;text-align:center}.google-fav a:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 <link rel="stylesheet" href="/assets/header.css?v=1">
@@ -209,8 +218,42 @@ footer .priv{font-size:13px}
 
 <section class="section alt" id="features">
   <div class="wrap">
-    <h2>Где хранить фото и видео: что даёт программа</h2>
-    <ul class="feat"><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4.25 4.25 0 0 1 17.5 18Z"/></svg><h3>Облако в кармане</h3><p>Фото и видео открываются в Telegram с телефона, планшета и компьютера. Архив всегда с собой.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12c0-2 1.3-3 2.7-3C13 9 11 15 14.3 15c1.400 0 2.700-1 2.700-3s-1.300-3-2.700-3C11 9 13 15 9.700 15 8.300 15 7 14 7 12Z"/><circle cx="12" cy="12" r="10"/></svg><h3>Бесплатно и без лимита</h3><p>Место в Telegram ничего не стоит: не платишь за iCloud и Google Диск.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.400 8.400 8 10 4.600-1.600 8-5 8-10V6Z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg><h3>Ничего не теряется</h3><p>Жёсткие диски ломаются и остаются в рюкзаках. То, что в Telegram, доедет с тобой куда угодно.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="m21 16-5-5-9 9"/></svg><h3>Без сжатия, с превью</h3><p>Оригинал ложится файлом в полном качестве, а рядом превью, чтобы листать прямо в чате.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg><h3>Грузит, пока спишь</h3><p>Компьютер не засыпает, пока идёт загрузка. Утром всё уже на месте.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h8"/></svg><h3>По дате съёмки</h3><p>Файлы встают в порядке, в котором ты их снимал. Поездка читается как дневник.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5V4H4v11h1"/><path d="m12 14.500 2 2 3.500-4"/></svg><h3>Без дублей</h3><p>Что уже есть в чате, второй раз не уедет.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><h3>Обрыв не страшен</h3><p>Пропал интернет — продолжит с того же места. Есть пауза и стоп.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.500l7 2.500 2.500 7Z"/><path d="M21 3 10 13"/></svg><h3>Куда угодно</h3><p>Топик, группа, канал, личка или «Избранное». Можно разложить поездки по темам.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9Z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg><h3>Любые файлы</h3><p>Фото, видео, музыка треком, zip, pdf — всё, что лежит в папке.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><h3>Скачивает обратно</h3><p>Выгружает из Telegram на компьютер и возвращает файлам дату съёмки.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 13v-2M12 13V8M16 13v-4"/></svg><h3>Отчёты в Telegram</h3><p>Старт, прогресс и итог приходят сообщением: видно, как идут дела, не подходя к ноуту.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2ZM18 18h2v2h-2ZM18 14h2M14 20h1"/></svg><h3>Вход за минуту</h3><p>Отсканировал QR-код телефоном — и ты внутри.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Windows и Mac</h3><p>Одна и та же простая программа на обеих системах.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4.500L4 8M4 4v4h4M4 13a8 8 0 0 0 14.500 4.500L20 16M20 20v-4h-4"/></svg><h3>Сама обновляется</h3><p>Программу постоянно улучшаю, новые версии прилетают сами.</p></li><li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.500"/></svg><h3>Для тех, кто много снимает</h3><p>Must-have блогерам, путешественникам и фотографам: освободил карту — и дальше в путь.</p></li></ul>
+    <p class="eyebrow">Где хранить фото и видео</p>
+    <h2>Что она делает</h2>
+    <ul class="do-grid">
+      <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="m21 16-5-5-9 9"/></svg><h3>Без сжатия, с превью</h3><p>Оригинал ложится файлом в&nbsp;полном качестве, а&nbsp;рядом превью, чтобы листать прямо в&nbsp;чате.</p></li>
+      <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg><h3>Грузит, пока спишь</h3><p>Компьютер не&nbsp;засыпает, пока идёт загрузка: утром всё уже на&nbsp;месте.</p></li>
+      <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h8"/></svg><h3>По дате съёмки и без дублей</h3><p>Файлы встают по&nbsp;порядку съёмки, а&nbsp;что уже есть в&nbsp;чате, второй раз не&nbsp;уедет.</p></li>
+      <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><h3>Скачивает обратно</h3><p>Выгружает из&nbsp;Telegram на&nbsp;компьютер и&nbsp;возвращает файлам дату съёмки.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="for-whom">
+  <div class="wrap">
+    <h2>Для кого</h2>
+    <ul class="who-grid">
+      <li><h3>Путешественникам</h3><p>Освободил карту и&nbsp;диск — и&nbsp;дальше в&nbsp;путь.</p></li>
+      <li><h3>Блогерам и фотографам</h3><p>Исходники в&nbsp;полном качестве всегда под рукой.</p></li>
+      <li><h3>Семейному архиву</h3><p>Фото не&nbsp;пропадут вместе с&nbsp;диском или ноутбуком.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="perks">
+  <div class="wrap">
+    <h2>Ещё плюшки</h2>
+    <ul class="perks">
+      <li>Место в Telegram бесплатное</li>
+      <li>Открывается с любого устройства</li>
+      <li>Любые файлы: фото, видео, музыка, zip, pdf</li>
+      <li>В любой чат или топик</li>
+      <li>Обрыв интернета не страшен, есть пауза</li>
+      <li>Отчёты в Telegram</li>
+      <li>Вход по QR-коду за минуту</li>
+      <li>Windows и Mac</li>
+      <li>Сама обновляется</li>
+    </ul>
   </div>
 </section>
 
