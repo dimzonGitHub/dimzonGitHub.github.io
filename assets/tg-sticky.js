@@ -9,7 +9,7 @@
 
   var en = document.documentElement.lang === "en";
   var T = en ? {
-    sub: "Free to try",
+    sub: "3 days free",
     windows: "Download for Windows",
     mac: "Download for Mac",
     mobile: "Send to computer",
@@ -26,7 +26,7 @@
     shareText: "TG Uploader — download on your computer",
     address: "dimzon.ru/en/tg-uploader"
   } : {
-    sub: "Пробуешь бесплатно",
+    sub: "3 дня бесплатно",
     windows: "Скачать для Windows",
     mac: "Скачать для Mac",
     mobile: "Отправить на компьютер",
