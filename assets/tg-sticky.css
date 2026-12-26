@@ -1,0 +1,245 @@
+/* Плавающая плашка TG Uploader и меню «Отправить на компьютер». Скрипт: /assets/tg-sticky.js */
+.tgs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 16px);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 7px 7px 7px 16px;
+  border: 1px solid rgba(207, 207, 64, .4);
+  border-radius: 999px;
+  background: var(--card, #232321);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .25s, transform .25s, visibility 0s .25s, bottom .2s;
+}
+
+.tgs.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity .25s, transform .25s, bottom .2s;
+}
+
+html.dzc-open .tgs {
+  bottom: calc(var(--dzc-h, 0px) + 8px + env(safe-area-inset-bottom, 0px));
+}
+
+.tgs-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, #cfcf40);
+  box-shadow: 0 0 10px 2px rgba(207, 207, 64, .65);
+  animation: tgs-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes tgs-pulse {
+  50% { box-shadow: 0 0 4px 0 rgba(207, 207, 64, .35); }
+}
+
+.tgs-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tgs-name {
+  font: 700 12px/1.25 var(--head, 'Unbounded', system-ui, sans-serif);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tgs-sub {
+  color: var(--muted, #9e9b96);
+  font: 500 10px/1.35 var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tgs .tgs-btn {
+  flex: 0 1 auto;
+  max-width: 56%;
+  min-height: 48px;
+  padding: 8px 18px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.tgs .tgs-btn:focus-visible,
+.tgs-act:focus-visible,
+.tgs-x:focus-visible {
+  outline: 2px solid var(--accent, #cfcf40);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.tgs-ov {
+  position: fixed;
+  inset: 0;
+  /* ниже cookie-баннера и окна «Заказать звонок» */
+  z-index: 2147482000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(10, 10, 9, .72);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .25s, visibility 0s .25s;
+}
+
+.tgs-ov.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .25s;
+}
+
+html.dzc-open .tgs-ov {
+  padding-bottom: calc(var(--dzc-h, 0px) + 8px + env(safe-area-inset-bottom, 0px));
+}
+
+html.tgs-lock {
+  overflow: hidden;
+}
+
+.tgs-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 18px 18px;
+  border: 1px solid rgba(207, 207, 64, .4);
+  border-radius: 24px;
+  background: var(--card, #232321);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  transform: translateY(40px);
+  transition: transform .25s;
+}
+
+.tgs-ov.is-open .tgs-sheet {
+  transform: none;
+}
+
+.tgs-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted, #9e9b96);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.tgs-x:hover {
+  color: var(--accent, #cfcf40);
+}
+
+.tgs-sheet h2 {
+  margin: 0 44px 16px 0;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.tgs-act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: 1px solid var(--line2, rgba(245, 243, 239, .22));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink, #f5f3ef);
+  font: 700 16px/1.2 var(--body, 'Manrope', system-ui, sans-serif);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tgs-act:hover {
+  border-color: var(--accent, #cfcf40);
+}
+
+.tgs-act[hidden] {
+  display: none;
+}
+
+.tgs-act.is-main {
+  margin-top: 0;
+  border-color: var(--accent, #cfcf40);
+  background: var(--accent, #cfcf40);
+  color: #1c1c1a;
+}
+
+.tgs-hint {
+  margin-top: 8px;
+  color: var(--muted, #9e9b96);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.tgs-hint:empty {
+  display: none;
+}
+
+.tgs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tgs-url {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed var(--line2, rgba(245, 243, 239, .22));
+  border-radius: 14px;
+  font: 500 14px/1.4 var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+@media (max-width: 359px) {
+  .tgs { gap: 7px; padding-left: 12px; }
+  .tgs-name { font-size: 11px; }
+  .tgs-sub { font-size: 9px; letter-spacing: .04em; }
+  .tgs .tgs-btn { padding: 8px 12px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tgs,
+  .tgs.is-on,
+  .tgs-ov,
+  .tgs-ov.is-open,
+  .tgs-sheet { transition: none; transform: none; }
+  .tgs-dot { animation: none; }
+}
+
+@media print {
+  .tgs,
+  .tgs-ov { display: none; }
+}
