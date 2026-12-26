@@ -166,6 +166,7 @@ footer .priv{font-size:13px}
 .google-fav{margin:14px 0 0;max-width:100%}.google-fav a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;font:400 14px/1.3 inherit;white-space:normal;text-align:center}.google-fav a:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 <link rel="stylesheet" href="/assets/header.css?v=1">
+<link rel="stylesheet" href="/assets/tg-sticky.css?v=1">
 </head>
 <body class="tgu">
 <header class="top"><div class="wrap">
@@ -293,6 +294,7 @@ document.querySelectorAll(".faq-item").forEach(function(item){
 /* скачивания */
 document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("[data-dl]"); if (a) goal("download_" + a.getAttribute("data-dl")); });
 </script>
+<script src="/assets/tg-sticky.js?v=1" defer></script>
 <script src="/cookie-consent.js" defer></script>
 <script src="/callback-modal.js?v=2" defer></script>
 </body>
